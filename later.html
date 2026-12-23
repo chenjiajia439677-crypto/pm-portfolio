@@ -1,0 +1,126 @@
+---
+permalink: /flow/shaohou/
+layout: null
+---
+{% raw %}<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e3edfc">
+<title>稍后 · 从想起到开始｜iOS 生活助手设计案例</title>
+<meta name="description" content="从随手记下一句话，到迈出第一步。稍后是一款面向 iPhone 的生活助手设计，探索轻专注、隐私提醒和中断恢复。">
+<link rel="icon" href="../../later-mark.webp">
+<link rel="preload" as="image" href="../../later-horizon.webp">
+<link rel="stylesheet" href="../../later-case.css">
+<script defer src="../../later-screens.js"></script><script defer src="../../later-case.js"></script>
+</head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 5q0-3 3-1l11 7q1.5 1 0 2L9 20q-3 2-3-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+</svg>
+<a class="skip" href="#story">跳到产品故事</a>
+<header><div class="bar wrap">
+<a class="brand" href="#top"><img src="../../later-mark.webp" alt="">稍后</a>
+<nav id="nav" aria-label="案例章节"><a href="#story">产品故事</a><a href="#interaction">核心交互</a><a href="#system">设计系统</a><a href="#gallery">界面展示</a></nav>
+<a class="try" href="demo.html" target="_blank" rel="noopener">体验原型 <svg><use href="#out"/></svg></a>
+<button id="menu" aria-label="章节菜单" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="heroInner wrap">
+<div class="intro">
+<div class="eyebrow"><i></i> iOS <span>生活管理助手</span></div>
+<h1 id="name">稍后 <em lang="en">Later</em></h1>
+<p class="headline">把「等会儿」变成第一步。</p>
+<p class="summary">随手记下要做的事，留下只有自己懂的提醒。<br>等有空了，先从两分钟开始。</p>
+<div class="actions"><a class="pill ink" href="#interaction"><svg><use href="#play"/></svg>观看交互</a><a class="pill light" href="#gallery">浏览界面 <svg class="down"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="pair" aria-label="稍后 · 今天和生活界面">
+<div class="phone back"><div class="screen"><img src="../../later-life.webp" fetchpriority="high" alt="生活中心，查看最近的专注和八个生活模块"></div></div>
+<div class="phone front"><div class="screen"><img src="../../later-today.webp" fetchpriority="high" alt="今天页，先用两分钟挑选三张旅行照片"></div></div>
+</div>
+<a class="scroll" href="#story"><span>向下探索</span><svg class="down"><use href="#arrow"/></svg></a>
+</div>
+</section>
+<section id="story" class="chapter wrap">
+<div class="kicker">01 <b></b> 产品故事</div>
+<div class="heading"><h2>记得要做，<br>为什么还是没开始？</h2><p>开会时想起要打电话确认预约，眼下却腾不出手。等提醒亮起，旁边有人，又不想让人看见详情。好不容易坐下来，另一件事又打断了你。<br><br>「稍后」从这几个瞬间出发，让记录、提醒和开始行动各自有了合适的时机。</p></div>
+<div class="moments">
+<article><small>09:41</small><h3>先记下，再安排</h3><p>只写「打电话确认预约」就能保存。时间没定，事项留在待整理，等有空再安排。</p></article>
+<article><small>20:00</small><h3>给自己留个线索</h3><p>锁屏只出现「记得联系一下」。自己知道该做什么，身边的人看不到预约详情。</p></article>
+<article><small>20:15</small><h3>把第一步变小</h3><p>下一件事是整理旅行照片。打开相册，先选三张喜欢的。两分钟到了，再决定要不要继续。</p></article>
+</div>
+<div class="map">
+<div><span>产品结构</span><h3>眼前的事看今天，<br>以后的事看计划。</h3><p>打开 App，先看到当下的行动。切到计划再处理日期、清单和目标。无论在哪一页，右下角的加号都能接住新想法。</p></div>
+<div class="maplist">
+<a href="demo.html#today" target="_blank" rel="noopener"><strong>今天</strong><span>当前行动、时间线、专注与回顾</span></a>
+<a href="demo.html#plan" target="_blank" rel="noopener"><strong>计划</strong><span>日历、项目、清单与目标</span></a>
+<a href="demo.html#create" target="_blank" rel="noopener"><strong>＋ 新建</strong><span>快速记录、时间与隐私提醒</span></a>
+<a href="demo.html#life" target="_blank" rel="noopener"><strong>生活</strong><span>习惯、健康、心情、财务与生活工具</span></a>
+<a href="demo.html#me" target="_blank" rel="noopener"><strong>我的</strong><span>个人偏好、权限与本机数据</span></a>
+</div></div>
+</section>
+<section id="interaction" class="motion">
+<div class="wrap cinema">
+<div class="copy"><div class="kicker">02 <b></b> 核心交互</div>
+<h2>从想起来，<br>到真的做起来。</h2>
+<div class="clips" aria-label="选择原型录屏">
+<button data-clip="home-motion" aria-pressed="true"><span>01</span><div><strong>轻专注与中断恢复</strong><p>轻点两分钟开始。临时被打断时，可以暂停、记下进度，回来后接着做。</p></div><svg><use href="#play"/></svg></button>
+<button data-clip="capture-motion" aria-pressed="false"><span>02</span><div><strong>一句话新建提醒</strong><p>先输入事项，再展开时间与锁屏设置。确认预览后才保存，普通小事可以跳过设置。</p></div><svg><use href="#play"/></svg></button>
+<button data-clip="plan-refined" aria-pressed="false"><span>03</span><div><strong>在日历里重新安排</strong><p>从计划总览进入日历，滑动切换日期，点开事项调整时间，保留原来的任务内容。</p></div><svg><use href="#play"/></svg></button>
+</div></div>
+<div class="player">
+<div class="phone"><div class="screen"><video id="film" tabindex="-1" muted playsinline preload="metadata" poster="../../later-today.webp" src="../../later-home-motion.webm" aria-label="轻专注与中断恢复，无声演示"></video></div></div>
+<div class="transport"><button id="toggle" aria-label="播放"><svg><use href="#play"/></svg></button><input type="range" min="0" max="100" value="0" step=".1" aria-label="演示进度"><output id="time">00:00</output></div>
+<a hidden id="fallback" href="demo.html" target="_blank" rel="noopener">此浏览器无法播放录屏，打开交互原型 ↗</a>
+</div>
+</div></section>
+<section class="privacy" aria-labelledby="privacyTitle"><div class="wrap veil">
+<div class="options"><div class="kicker">交互细节 <b></b> 锁屏提醒</div>
+<h2 id="privacyTitle">锁屏上，<br>留多少线索？</h2>
+<p>待办原文是「给医院打电话确认预约」。切换显示方式，看看晚上八点，旁人能读到多少。</p>
+<div class="seg" aria-label="锁屏显示方式"><button aria-pressed="false">原文</button><button aria-pressed="false">通用</button><button aria-pressed="true">自定义</button></div>
+<div class="custom"><label for="clue">自定义提示</label><input id="clue" value="八点记得打个电话" maxlength="28" autocomplete="off" placeholder="写一句自己看得懂的提示"></div>
+<p class="explain" id="explain">只保留动作，把预约细节留在 App 里。</p></div>
+<div class="night">
+<div class="moon" aria-hidden="true"></div>
+<div class="lock"><small>12 月 22 日　星期二</small><div>20:00</div></div>
+<div class="note"><img src="../../later-mark.webp" alt=""><div><strong>稍后</strong><span>现在</span><p id="notify" aria-live="polite">八点记得打个电话</p></div></div>
+<span>锁屏效果预览</span>
+</div></div></section>
+<section id="system" class="chapter wrap">
+<div class="kicker">03 <b></b> 设计系统</div>
+<div class="heading"><h2>湖面有光，<br>行动有主次。</h2><p>远山与湖水给页面定下冷暖层次。时间用大数字呈现，事项和提示逐级收小。半透明材质集中在导航、操作按钮和浮层，让人知道下一步可以点哪里。</p></div>
+<div class="system">
+<div class="material"><img src="../../later-mark.webp" alt="星光与湖心涟漪玻璃标识" loading="lazy"><span>品牌标识　/　湖心涟漪</span></div>
+<div class="spec"><h3>色彩与用途</h3><div class="colors">
+<div><i style="--c:#122032"></i>正文<code>#122032</code></div><div><i style="--c:#4D6078"></i>辅助<code>#4D6078</code></div><div><i style="--c:#A7C5E6"></i>湖蓝<code>#A7C5E6</code></div><div><i style="--c:#FFE9D7"></i>晨光<code>#FFE9D7</code></div><div><i style="--c:#268D75"></i>进度<code>#268D75</code></div>
+</div><h3>信息层级</h3><div class="type"><span>01:24</span><code>91 px　计时</code></div><div class="type"><strong>计划</strong><code>30 px　标题</code></div><div class="type"><span>先选出最喜欢的三张照片</span><code>15 px　步骤</code></div>
+</div></div>
+<div class="behavior"><div><h3>按下去，松开，回到原位。</h3><p>按钮在按下时缩小，导航随滚动收放。开启系统的「减少动态效果」后，直接显示变化后的状态。</p></div><div class="sample"><button id="sample" aria-pressed="false"><svg><use href="#play"/></svg><span>先做 2 分钟</span></button><small>点按体验　/　按钮反馈 170 ms</small></div></div>
+</section>
+<section id="gallery" class="gallery"><div class="wrap">
+<div class="kicker">04 <b></b> 高保真展示</div>
+<div class="galleryTitle"><h2>一天里的稍后。</h2><button class="pill light" id="all"><svg><use href="#grid"/></svg>全部 186 个画面</button></div>
+<div class="tabs" aria-label="界面分类"><button aria-pressed="true">今天</button><button aria-pressed="false">计划</button><button aria-pressed="false">新建</button><button aria-pressed="false">生活</button><button aria-pressed="false">我的</button></div>
+<p id="guidance" aria-live="polite"></p><div id="boards"></div>
+<p class="hint">点开画面查看细节，使用左右方向键切换</p>
+</div></section>
+<section class="end wrap"><div class="kicker">05 <b></b> 设计回看</div>
+<div class="heading"><h2>提醒出现之后，<br>人能想起什么？</h2><div><p>通用提醒能藏住细节，也可能让人忘了要做什么。自定义提示给了用户选择，但多写一句话值不值得，仍需要通过实际使用来验证。</p><p>下一轮可用同一个预约任务，比较三种提示下的回想准确度和设置用时，再观察中断后能否接上之前的步骤。</p></div></div>
+<a class="pill ink" href="demo.html" target="_blank" rel="noopener">亲手试试稍后 <svg><use href="#out"/></svg></a>
+</section>
+</main>
+<footer><div class="wrap"><div><a href="../../">← 返回产品经理作品集</a><br><strong>稍后　/　V3.0</strong><p>iPhone 网页交互原型 · 使用示例数据，记录保存在当前浏览器。通知仅作预览，请勿输入敏感信息。</p></div><a href="#top">回到顶部 <svg class="up"><use href="#arrow"/></svg></a></div></footer>
+<dialog id="catalog" aria-labelledby="catTitle"><div class="catHead"><h2 id="catTitle">界面索引</h2><button data-close aria-label="关闭索引"><svg><use href="#cross"/></svg></button></div>
+<div class="filter"><input type="search" id="query" placeholder="搜索界面" aria-label="搜索界面"><select id="section" aria-label="筛选模块"><option value="">全部模块</option></select></div>
+<div id="result" role="status"></div><div class="thumbs"></div></dialog>
+<dialog id="view" aria-label="查看高保真画面"><button data-close aria-label="关闭大图"><svg><use href="#cross"/></svg></button>
+<button id="prev" aria-label="上一张"><svg class="left"><use href="#arrow"/></svg></button><figure><img alt="" id="big"><figcaption aria-live="polite"></figcaption></figure><button id="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button></dialog>
+</body></html>
+{% endraw %}

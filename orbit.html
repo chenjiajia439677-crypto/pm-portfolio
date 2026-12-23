@@ -1,0 +1,1835 @@
+---
+permalink: /v19/
+layout: null
+---
+{% raw %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Form in Motion — 个人作品集</title>
+  <style>@font-face {
+  font-family: InterLocal;
+  src: url("../orbit-inter-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper:#e9e9e1;
+  --black:#0d0d0d;
+  --pad:1.23vw;
+  --column:66.5%;
+  --display:min(10.65vw,21vh);
+  --small:clamp(11px,1.02vw,21px);
+  --track:-.074em;
+  color:var(--paper);
+  background:var(--black);
+  font:510 16px/1.04 InterLocal,Arial,"Microsoft YaHei",sans-serif;
+  font-optical-sizing:none;
+  letter-spacing:-.045em;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+::-webkit-scrollbar{display:none}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,dialog{margin:0}
+a,button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;text-decoration:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.filters{position:absolute;pointer-events:none}
+::selection{color:var(--black);background:var(--paper)}
+@media(pointer:fine){
+  body,a,button,dialog{cursor:var(--arrow,auto)}
+}
+header{position:fixed;inset:var(--pad) var(--pad) auto;z-index:500;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+header>*{pointer-events:auto}
+.mark{width:clamp(22px,1.99vw,50px);height:clamp(22px,1.99vw,50px);transition:transform .45s}
+.mark svg{width:100%;height:100%}
+.mark:hover{transform:rotate(-30deg)}
+#menu{background:var(--paper);color:#0c0c0c;font-size:var(--small);font-weight:680;border-radius:3em;padding:.5em .98em;min-width:4.35em;line-height:1;transition:transform .25s}
+#menu:hover{transform:scale(1.07)}
+#panel{position:absolute;right:0;top:calc(100% + 10px);width:min(92vw,clamp(318px,31vw,620px));padding:1.15em 1.3em;color:#101010;background:var(--paper);border-radius:12px;box-shadow:0 10px 50px #0003;animation:unfold .36s cubic-bezier(.19,1,.22,1)}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+nav a,.settings,.end{display:flex;align-items:center;justify-content:space-between;gap:1em}
+nav a{font-weight:625;letter-spacing:-.075em;font-size:clamp(38px,4.5vw,85px);border-bottom:1px solid #0003;padding:.09em 0;transition:padding .25s}
+nav a:hover{padding-left:.14em}
+nav a span,.settings,.end{font-size:clamp(11px,.9vw,18px);letter-spacing:0;font-weight:480}
+.settings{margin-top:1.5em}
+.settings button:hover,.end a:hover,.line button:hover{text-decoration:underline}
+.signature{display:flex;justify-content:space-between;position:fixed;inset:auto var(--pad) .76vw;z-index:5;color:#ffffff12;pointer-events:none;font-size:7.22vw;letter-spacing:-.087em;font-weight:630;line-height:.9;user-select:none}
+.signature span:first-child{margin-left:-.04em}
+.signature span:last-child{margin-right:.045em}
+#home,#work{isolation:isolate;position:relative;height:100svh;min-height:440px;overflow:hidden;user-select:none}
+.scene,#ink{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.scene{z-index:-2;background:#151517;overflow:hidden}
+.film{position:absolute;top:0;left:0;overflow:hidden;will-change:transform}
+.defocus{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity}
+.photo{display:block;width:100%;aspect-ratio:var(--ratio);background-size:var(--scale) var(--scale);background-position:var(--pos);background-repeat:no-repeat}
+.film .photo{position:absolute;left:0;top:50%;transform:translateY(-50%);animation:pan 19s ease-in-out infinite alternate}
+@keyframes pan{from{transform:translateY(-50%) scale(1.02)}to{transform:translate(3%,-51%) scale(1.17)}}
+#ink{z-index:-1;background:transparent;will-change:transform}
+.cover{position:absolute;inset:var(--pad) 0 14.9%;pointer-events:none}
+.melt{display:block;width:max-content;font-weight:625;letter-spacing:var(--track);line-height:.9;white-space:nowrap;scale:.962 1;transform-origin:left center}
+.wet{display:block}
+h1{position:absolute;left:calc(var(--pad) - .045em);bottom:.005em;font-size:var(--display);--delay:.34s}
+h1.melt{letter-spacing:-.06em;scale:.955 1}
+h1 .kern{letter-spacing:0}
+.side{position:absolute;inset:0 var(--pad) 0 var(--column);padding-left:var(--pad)}
+.side::before{content:"";position:absolute;left:0;inset-block:0;width:1px;background:#e9e9e1c7;transform-origin:top}
+.micro,.hint{font-size:var(--small);letter-spacing:-.045em;line-height:1.08}
+.role{position:absolute;bottom:-.035em;font-size:min(6.42vw,12.7vh)}
+.role .micro{margin-bottom:1em;--delay:.45s}
+.discipline{margin-left:-.054em;transform-origin:left;transform:scaleX(.985)}
+.discipline>span:nth-child(1){--delay:.31s}
+.discipline>span:nth-child(2){--delay:.41s}
+.discipline>span:nth-child(3){--delay:.51s}
+.availability{position:absolute;right:0;bottom:0;text-align:right;--delay:.5s}
+@keyframes drawLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes focusIn{from{filter:blur(.55em);opacity:0}to{filter:none;opacity:1}}
+/* Keep the alpha threshold on a separate layer so the browser interpolates the blur. */
+@keyframes liquify{
+  0%{filter:blur(8px);transform:scale(.35,.08);opacity:0}
+  17%{filter:blur(7px);transform:scale(.72,.29);opacity:1}
+  39%{filter:blur(5px);transform:scale(1,.75)}
+  64%{filter:blur(3px);transform:scale(1,.97)}
+  100%{filter:blur(0);transform:none}
+}
+@keyframes threshold{
+  from{filter:url(#coalesce) blur(.021em)}
+  to{filter:url(#coalesce) blur(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .motion .side:before{animation:drawLine 1s .2s cubic-bezier(.6,.02,.2,1) both}
+  .motion .micro,.motion .in-view :is(.hint,.year){animation:focusIn .85s var(--delay,.25s) both}
+  .motion :is(.cover,.in-view) .melt{animation:threshold .94s var(--delay,0s) backwards}
+  .motion :is(.cover,.in-view) .wet{animation:liquify .94s var(--delay,0s) backwards}
+  .motion #work.in-view .wheel{animation:gather 1.04s cubic-bezier(.16,.74,.23,1) backwards}
+  .motion #work.in-view .tile{animation:spread 1.1s cubic-bezier(.29,.56,.27,1) backwards}
+  .motion #work.in-view :is(.melt,.wet){animation-duration:.74s}
+  .motion :is(#work,#index) :is(.melt,.wet){animation-duration:.82s}
+}
+@keyframes gather{from{transform:scale(.62)}to{transform:scale(1)}}
+/* Keep the entrance timing, but free the compositor for direct manipulation. */
+.engaged :is(.melt,.wet,.micro,.hint,.year){filter:none!important}
+@keyframes spread{from{scale:.035;opacity:.1}to{scale:1}}
+body:not(.motion) .film .photo{animation-play-state:paused}
+#space,.wheel{position:absolute;inset:0}
+#space{touch-action:none}
+.wheel{display:grid;place-items:center}
+#space h2{font-size:var(--display);position:relative;pointer-events:none;z-index:101;letter-spacing:-.074em;transform-origin:center;left:-.025em;line-height:.93}
+.tile{position:absolute;left:50%;top:50%;will-change:transform;background:#171719}
+.tile:hover .sheet{filter:brightness(1.07)}
+.sheet{--shape:var(--native-shape);display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:var(--shape);container-type:inline-size;overflow:hidden;pointer-events:none;background:#101010;color:#f7f6f1;text-align:left;letter-spacing:0}
+.picture{position:absolute;width:max(100%,100% * var(--ratio) / var(--shape));left:50%;top:50%;transform:translate(-50%,-50%);z-index:-2}
+.sheet:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(140deg,#0007,transparent 65%),linear-gradient(0deg,#0007,transparent 22%)}
+.mast,.footnote{position:absolute;left:4%;right:4%;top:5%;display:flex;align-items:center;justify-content:space-between;font-size:1.25cqw;letter-spacing:-.02em}
+.mast b{font-size:2.5cqw;letter-spacing:-.06em;text-transform:capitalize}
+.footnote{top:auto;bottom:5%;font-size:1.35cqw}
+.display{position:absolute;left:4%;top:50%;transform:translateY(-50%);font:570 12.6cqw/.9 InterLocal,sans-serif;letter-spacing:-.057em;white-space:nowrap}
+.dark .picture{opacity:.87;filter:saturate(.32) contrast(1.15)}
+.eclipse .picture{filter:grayscale(.95) brightness(.5)}
+.eclipse:before{inset:12% 7% auto auto;width:47%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 90% 6%,#c8c8c844,#26292bd9 28%,#0008 61%,#111 88%);box-shadow:inset .4cqw .5cqw 1.5cqw #fff4}
+.eclipse .display{font-size:9.4cqw;left:7%}
+.serif .display{width:100%;text-align:center;left:0;font:italic 15.5cqw/.9 Georgia,serif;letter-spacing:-.09em}
+.afterglow .picture{filter:brightness(.62) sepia(.42)}
+.bold .display{font-size:17.6cqw;font-weight:820;letter-spacing:-.069em;line-height:.83}
+.chroma .display{mix-blend-mode:screen;color:#dae6ef}
+.print,.catalog{background:#f1f1eb;color:#161614}
+.print:before,.catalog:before,.scroll:before{display:none}
+.print .picture{width:43%;left:67%;top:51%}
+.print .display,.catalog .display{font-size:9cqw}
+.print .display{font-family:Georgia,serif;font-weight:400;font-style:italic}
+.moss .display{top:24%;width:100%;left:0;text-align:center}
+.moss .picture{width:51%;top:64%;left:50%;border-radius:50%}
+.forma .picture{width:64%;left:58%;top:54%;filter:saturate(.4)}
+.forma .display{font:500 7cqw/1.2 "Songti SC",SimSun,serif;writing-mode:vertical-rl;left:10%}
+.range .display{font-size:7.1cqw}
+.meridian .picture{filter:saturate(.86) brightness(1.16)}
+.tide{background:#ecdcd7}
+.tide .picture{width:min(65%,80% / var(--shape));top:63%;left:50%;border-radius:50% 50% 0 0}
+.tide .display{font-size:19cqw;top:26%;width:100%;left:0;text-align:center}
+.catalog .picture{top:35%;width:25%;left:78%;border-radius:100%}
+.catalog .display{top:34%;left:7%;font-size:8.3cqw}
+.catalog .strip,.scroll .strip{position:absolute;inset:56% 4% 14%;display:flex;gap:1.6%;overflow:hidden;align-items:center}
+.strip>.photo{width:32.27%;flex:none}
+.sylva{background:#f1f9f8}
+.sylva .picture{width:22%;left:64%;top:34%}
+.sylva .display{font-size:11cqw}
+.atelier{background:#fffdf4}
+.atelier .picture{width:34%;filter:grayscale(.55);border-radius:0}
+.scroll{background:linear-gradient(#ece9e4 0 41%,#141414 41% 100%);color:#151515}
+.scroll .mast{top:2.75%;left:7%;right:7%}
+.scroll .picture{width:86%;left:50%;top:22%;filter:grayscale(1)}
+.scroll .display{font-size:15cqw;left:8%;top:56%;color:#fff}
+.scroll .strip{inset:72% 6% 12%}
+.scroll .footnote{color:#fff}
+.year,.hint,.grid-exit{position:absolute;z-index:240}
+.year{right:var(--pad);top:4.4vw;font-size:2.32vw;letter-spacing:-.069em;color:#888;pointer-events:none}
+.hint,.grid-exit{left:var(--pad);bottom:14.9%;color:#999}
+.hint{pointer-events:none}
+.grid-exit{bottom:auto;top:4.4vw;font-size:var(--small)}
+#work.grid{height:auto;min-height:100svh}
+.grid #space{position:relative;touch-action:auto}
+.grid .wheel{position:relative;grid-template-columns:repeat(4,1fr);padding:10vw var(--pad);gap:var(--pad);animation:none!important}
+.grid h2,.grid .hint{display:none}
+.grid .tile{position:relative;left:auto;top:auto;width:100%;aspect-ratio:3/2;overflow:hidden;will-change:auto;transition:transform .3s}
+.grid .tile .sheet{--shape:1.5}
+.grid .scroll .picture{width:29%;left:55%;top:22%}
+.grid .scroll .display{font-size:8.6cqw;top:65%}
+.grid .scroll .strip{inset:55% 5% 18% 50%}
+.motion #work.in-view.grid .tile{animation:none}
+.grid .tile:hover{transform:scale(.97)}
+#index{position:relative;padding:7vw var(--pad) max(10vw,15vh) 13.5vw;--cols:9% 27% 27% 30% 7%;background:repeating-linear-gradient(90deg,transparent 0 calc(12.33vw - 1px),#ffffff08 calc(12.33vw - 1px) 12.33vw) var(--pad) 0}
+#index-title{font-size:var(--display);margin-left:-.045em;margin-bottom:.82em}
+#index-title span+span{margin-left:12.33vw;--delay:.11s}
+.columns,.entry{display:grid;grid-template-columns:var(--cols);width:100%;text-align:left;align-items:center;padding:0 .95vw}
+.columns,.entry small{font:400 clamp(10px,.81vw,15px)/1.1 Consolas,monospace;letter-spacing:0}
+.columns{text-transform:uppercase;padding-block:1vw;color:#888}
+.columns span:last-child,.entry small:last-child{text-align:right}
+.entry{font-size:clamp(13px,1.23vw,26px);position:relative;min-height:max(50px,4.4vw);isolation:isolate;border-top:1px solid #ffffff20}
+.entry span{color:#939393}
+.entry small{color:#888}
+.entry strong{font-weight:515}
+.entry em{font:inherit;font-size:.9em;letter-spacing:0}
+.entry:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);transform-origin:right;transform:scaleX(0);transition:transform .38s cubic-bezier(.55,.02,.22,1)}
+.entry:is(:hover,:focus-visible,[aria-expanded=true]):before{transform-origin:left;transform:scaleX(1)}
+.entry:is(:hover,:focus-visible,[aria-expanded=true]){color:#101010;transition:color .18s .09s}
+.entry:is(:hover,:focus-visible,[aria-expanded=true]) span{color:#555}
+.note{padding:1.6em 8.5% 2em 10%;font-size:clamp(14px,1.15vw,24px);line-height:1.8;color:#ccc;letter-spacing:0}
+#preview{position:fixed;width:min(16.7vw,32vh);top:0;left:0;pointer-events:none;z-index:301;overflow:hidden;transition:clip-path .3s;clip-path:inset(50% 0)}
+#preview.show{clip-path:inset(0)}
+#preview .photo{width:100%}
+@keyframes uncover{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+#preview.show .photo{animation:uncover .32s ease-out}
+#about{border-top:1px solid #ffffff20;display:grid;grid-template-columns:36% auto;gap:1vw;padding:11vw 1vw 0;scroll-margin-top:12vh}
+#about h3{font-size:6.4vw;font-weight:630;letter-spacing:var(--track);line-height:.9}
+#about p{font-size:clamp(16px,1.66vw,38px);line-height:1.65;margin-bottom:1em;letter-spacing:0;text-wrap:pretty}
+.end{color:#aaa;margin-top:6vw}
+/* The selected sheet is projected in the top layer. Keep the sphere in place
+   behind the scrim, so opening and closing share one spatial origin. */
+.tile{cursor:zoom-in}
+.tile.lifted{visibility:hidden}
+#space.dragging,#space.dragging .tile{cursor:grabbing}
+.viewer{--rail:clamp(60px,9.8dvh,94px);--gutter:clamp(18px,3.2vw,72px);isolation:isolate;inset:0;background:transparent;border:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;color:var(--paper);overflow:hidden;overscroll-behavior:contain}
+.viewer[open]{display:grid;grid-template-rows:var(--rail) minmax(0,1fr) var(--rail)}
+.viewer::backdrop{background:transparent}
+.viewer::before{content:"";position:absolute;inset:0;z-index:-1;background:#0b0b0b;opacity:0}
+.viewer.show::before{opacity:1}
+body.motion .viewer::before{transition:opacity .32s}
+body.motion .viewer.show::before{transition-duration:.27s}
+body:has(.viewer[open]){overflow:hidden}
+.viewer-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gutter);position:relative;z-index:2;font-size:clamp(12px,1vw,16px);letter-spacing:0;opacity:0;transform:translateY(-6px)}
+.viewer-bottom{transform:translateY(6px)}
+.viewer.show .viewer-bar{opacity:1;transform:none}
+body.motion .viewer-bar{transition:opacity .17s,transform .18s}
+body.motion .viewer.show .viewer-bar{transition:opacity .26s .1s,transform .32s .1s}
+#caption{display:flex;align-items:baseline;gap:clamp(9px,1.35vw,24px)}
+#piece{font-size:clamp(17px,1.68vw,28px);letter-spacing:-.046em;text-transform:capitalize;font-weight:540}
+#count,.viewer small{color:#aaa9a4;font-size:clamp(11px,.88vw,14px);font-weight:430}
+#count,#scale{font-variant-numeric:tabular-nums}
+.viewer button{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:manipulation}
+.viewer button:not(:disabled):hover{color:white}
+.viewer button:disabled{color:#585855;cursor:default}
+.viewer svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#prev{justify-self:start}
+#next,#close{justify-self:end}
+#prev svg,#next svg{transition:transform .25s}
+#prev:hover svg{transform:translateX(-4px)}
+#next:hover svg{transform:translateX(4px)}
+.zoom{display:flex;align-items:center;gap:3px}
+.zoom button{width:42px;border-radius:50%}
+.zoom #scale{width:62px;border-radius:100px;letter-spacing:-.02em;font-size:14px}
+.zoom button:enabled:hover{background:#ffffff14}
+.art{position:relative;display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%;touch-action:none;user-select:none;cursor:zoom-out;overflow:clip}
+.art.flying{overflow:visible;z-index:3}
+.viewer:not(.show) .art.flying.zoomed{animation:releaseCrop .28s .16s ease-in-out both}
+@keyframes releaseCrop{from{clip-path:inset(0)}to{clip-path:inset(calc(-1 * var(--rail)) 0)}}
+.art .sheet{grid-area:1/1;pointer-events:auto;cursor:zoom-in;transform-origin:center;will-change:transform;width:min(100vw - 2*var(--gutter), (100dvh - 2*var(--rail))*var(--shape));max-width:100%;box-shadow:0 16px 76px #0006}
+.art.zoomed .sheet{cursor:grab}
+.art.panning,.art.panning .sheet{cursor:grabbing}
+@media(max-width:680px){
+  .viewer-bar{font-size:12px}
+  .viewer-bar:first-child{grid-template-columns:1fr auto}
+  .viewer small{display:none}
+  .viewer button{gap:4px}
+  .viewer svg{width:18px}
+  .zoom button{width:36px}
+  .zoom #scale{width:52px;font-size:13px}
+  #caption{align-items:center}
+}
+@media(max-height:560px){.viewer{--rail:46px}}
+@media(pointer:coarse){#space{touch-action:pan-y}}
+@media(max-aspect-ratio:6/5){
+  :root{--pad:2vw}
+  .cover{bottom:13%}
+  .year,.grid-exit{top:9vw}
+  .year{font-size:3.5vw}
+  .hint{bottom:13%}
+  #space h2{font-size:16vw}
+  #index{padding-left:6vw}
+}
+@media(max-width:680px){
+  :root{--pad:3.4vw;--small:11px}
+  .cover{bottom:11%}
+  .side{inset:0 var(--pad) 17vw 58%}
+  .location{margin-top:11vw}
+  .role{font-size:8.8vw}
+  .availability{display:none}
+  h1{font-size:15.8vw}
+  .signature{font-size:9.5vw;bottom:2vw}
+  .year,.grid-exit{top:17vw}
+  .hint{bottom:12%}
+  .grid .wheel{grid-template-columns:1fr 1fr;padding-block:27vw}
+  #space h2{font-size:21vw}
+  #index{padding-left:var(--pad);--cols:12% 40% 39% 9%}
+  .entry span,.columns span:nth-child(3){display:none}
+  .entry{min-height:57px}
+  .entry em{font-size:11px}
+  .columns{padding-block:15px}
+  .note{padding-left:1vw}
+  #about{display:block;margin-top:3em}
+  #about h3{margin-bottom:6vw;font-size:12vw}
+  .end{font-size:10px}
+  #preview{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+  <style>/* The project stays within the portfolio's black canvas. Only the
+   packaging and the working prototype take on the tea shop's paper. */
+#panel{max-height:calc(100dvh - 2 * var(--pad) - 55px);overflow:auto}
+#panel [href="#limde"] span{white-space:nowrap}
+.lim-word{display:block;width:max-content;transform:skewX(-8deg);font:850 1em/.98 "Arial Black","Microsoft YaHei",sans-serif;letter-spacing:-.045em}
+.lim-word b{font:855 1.098em/.9 InterLocal,Arial,sans-serif;letter-spacing:-.048em;margin-left:.085em}
+.tea-tile{cursor:pointer}
+.tea-cover{--native-shape:1.56;background:#f1eee5;color:#b53021}
+.tea-cover:before{display:none}
+.tea-cover svg{position:absolute;right:-20%;width:65%;top:1%;color:#dfdace}
+.tea-cover .lim-word{position:absolute;left:7.3%;top:48%;transform:translateY(-50%) skewX(-8deg);font-size:23.4cqw}
+.tea-edition,.tea-imprint{position:absolute;font:650 3.1cqw/1 InterLocal,'Microsoft YaHei',sans-serif;letter-spacing:.035em;left:7.5%;color:#302f27}
+.tea-edition{top:11%}.tea-imprint{bottom:10%;font-size:2.6cqw}
+.tea-turn{position:absolute;right:4%;bottom:6%;font-size:9cqw}
+.grid .tea-tile{grid-area:span 2 / span 2;height:100%;aspect-ratio:auto;display:flex;align-items:center;background:#f1eee5}
+.grid .spotlight{display:none}
+.spotlight{display:flex;position:absolute;z-index:242;align-items:center;gap:clamp(12px,1vw,24px);right:var(--pad);bottom:14.9%;min-height:50px;letter-spacing:0}
+.spotlight svg{height:clamp(34px,3.15vw,72px);color:#d94732;transition:transform .55s cubic-bezier(.2,.65,.25,1)}
+.spotlight small{color:#a29f99;display:block;font-size:clamp(11px,.87vw,18px);margin-bottom:.52em;letter-spacing:-.02em}
+.spotlight b{font-size:clamp(16px,1.38vw,28px);letter-spacing:-.04em;font-weight:660}
+.spotlight b span{font-weight:510;font-size:.8em;letter-spacing:.02em;margin-left:.36em}
+.diagonal{font-size:clamp(24px,2.2vw,45px);font-weight:400;transition:transform .35s}
+.spotlight:is(:hover,:focus-visible) svg{transform:rotate(90deg)}
+.spotlight:is(:hover,:focus-visible) .diagonal{transform:translate(3px,3px)}
+#limde{--inkred:#e14a35;--case-height:clamp(575px,min(79svh,70vw),970px);position:relative;z-index:6;display:grid;grid-template-columns:1.17fr 1fr;align-items:center;min-height:100svh;overflow:hidden;padding:min(5svh,64px) 9vw;background:var(--black);letter-spacing:0}
+#limde:focus{outline:none}
+.tea-pattern{position:absolute;right:-10vw;top:50%;transform:translateY(-50%);width:min(55vw,95svh);color:#1d1412;pointer-events:none;z-index:-1}
+.tea-copy{padding-left:3.55vw}
+.tea-eyebrow{display:flex;align-items:center;gap:2em;font-size:clamp(13px,1.12vw,22px);letter-spacing:-.04em;margin-bottom:min(4vw,6.5svh)}
+.tea-eyebrow a{padding-block:10px}
+.tea-eyebrow a:hover{text-decoration:underline;text-underline-offset:.25em}
+.tea-eyebrow span{color:#93928e}
+#tea-title .lim-word{color:var(--inkred);font-size:clamp(70px,min(8.4vw,13svh),175px);margin:0 0 .32em -.02em}
+#tea-title>span+span{display:block;letter-spacing:-.048em;font-size:clamp(26px,min(3.43vw,6.3svh),76px);font-weight:630;line-height:1.22}
+.tea-copy p{font-size:clamp(15px,1.2vw,26px);line-height:1.85;max-width:min(25em,35vw);margin-top:1.4em;color:#c8c6c0;text-wrap:balance}
+.tea-meta{margin-top:1.75em;font-size:clamp(12px,.96vw,20px);color:#a09e97;line-height:1.6}
+.tea-links{display:flex;gap:2.35em;align-items:center;margin-top:min(4vw,6svh);font-size:clamp(15px,1.2vw,24px)}
+.tea-links a{padding:.72em 0;border-bottom:1px solid #aaa}
+.tea-links a+a{border-color:transparent;color:#bbb9b4}
+.tea-links a span{display:inline-block;margin-left:.3em;transition:transform .32s}
+.tea-links a:hover span{transform:translate(3px,-3px)}
+.tea-links a:hover{color:white}
+.tea-play{justify-self:center;width:calc(var(--case-height) * .486);max-width:100%;text-align:center}
+.tea-switch{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:13px;border-bottom:1px solid #ffffff25;position:relative}
+.tea-switch button{font-size:clamp(14px,1vw,20px);color:#a4a09d;min-height:44px;position:relative}
+.tea-switch button:hover,.tea-switch button[aria-pressed=true]{color:var(--paper)}
+.tea-switch button[aria-pressed=true]:after{content:"";height:2px;position:absolute;bottom:-1px;left:0;right:0;background:var(--inkred)}
+.tea-frame{height:var(--case-height);border-radius:clamp(16px,1.56vw,36px);isolation:isolate;overflow:hidden;background:#fcfbf8;box-shadow:0 0 0 3px #282724,0 18px 48px #0004}
+.tea-frame iframe{display:block;width:100%;height:100%;border:0}
+.tea-play small{display:block;font-size:clamp(10px,.8vw,16px);line-height:1.5;color:#a9a6a1;margin-top:15px}
+.tea-entry strong{letter-spacing:0}
+@media(max-aspect-ratio:6/5){.spotlight{bottom:13%}}
+@media(min-width:761px) and (max-height:800px){
+  #limde{--case-height:clamp(500px,77svh,620px);padding-block:4svh}
+  .tea-eyebrow,.tea-links{margin-block:1.9vw}
+}
+@media(max-width:920px) and (min-width:761px){
+  #limde{padding-inline:5vw}
+  .tea-copy{padding-left:1vw}
+  .tea-copy p{max-width:39vw}
+  .tea-meta{font-size:11px}
+}
+@media(max-width:760px){
+  .spotlight{bottom:12%;gap:9px}
+  .spotlight svg{height:30px}
+  .spotlight b{font-size:15px}
+  .spotlight small{font-size:10px}
+  .spotlight .diagonal{font-size:21px}
+  #limde{display:block;--case-height:min(168vw,80svh,840px);padding:60px 7vw 74px}
+  .tea-copy{padding:0;max-width:480px;margin:auto}
+  .tea-eyebrow{margin-bottom:30px}
+  #tea-title .lim-word{font-size:clamp(68px,16vw,92px)}
+  #tea-title>span+span{font-size:clamp(23px,7.55vw,44px)}
+  .tea-copy p{max-width:28em;font-size:15px;margin-top:1.15em}
+  .tea-meta{font-size:clamp(10px,2.8vw,13px);margin-top:1.25em}
+  .tea-links{margin-top:1.1em}
+  .tea-play{width:min(calc(var(--case-height) * .49),100%);margin:36px auto 0}
+  .tea-frame{border-radius:18px}
+  .tea-pattern{width:116vw;right:-33vw;top:auto;bottom:16%;transform:none}
+  .tea-switch{margin-bottom:14px}
+  .tea-play small{font-size:10px}
+}
+@media(max-width:360px){
+  .spotlight svg{height:23px}.spotlight{gap:7px}
+  .spotlight .diagonal{display:none}
+}
+@media(max-height:550px) and (max-width:760px){
+  #limde{--case-height:580px}
+}
+body:not(.motion) .spotlight svg{transition:none}
+
+#tea-confirm{margin:auto;max-width:min(90vw,365px);padding:28px;background:#f4f1e8;color:#26251f;border:none;letter-spacing:0;line-height:1.55}
+#tea-confirm::backdrop{background:#0009}
+#tea-confirm p{font-size:15px;margin:10px 0 22px}
+#tea-confirm form{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+#tea-confirm button{padding:10px 12px}
+#tea-confirm button:first-child{background:#292821;color:#fff;outline-color:#292821}
+#tea-confirm button:last-child{color:#9d3024}
+body:has(#tea-confirm[open]){overflow:hidden}
+
+</style>
+</head>
+<body>
+  <svg class="filters" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="tea-window" viewBox="0 0 100 100">
+        <path fill-rule="evenodd" fill="currentColor" d="M50 15 57 8A25 25 0 0 1 92 43L85 50 92 57A25 25 0 0 1 57 92L50 85 43 92A25 25 0 0 1 8 57L15 50 8 43A25 25 0 0 1 43 8ZM50 38 38 50 50 62 62 50Z"/>
+      </symbol>
+      <filter id="coalesce" x="-30%" width="160%" y="-60%" height="220%" color-interpolation-filters="sRGB">
+        <feComponentTransfer><feFuncA type="linear" slope="21" intercept="-5.6"/></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <header>
+    <a class="mark" href="#home" aria-label="返回首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M2 11C4 3 9 1 15 4C18 5 20 2 25 3Q33 5 29 13C26 18 22 17 25 24Q27 32 20 30C14 29 17 22 10 23Q-2 23 2 11ZM19 10a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0-6.6 0Z"/>
+      </svg>
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="panel" lang="en">Menu</button>
+    <nav id="panel" aria-label="导航" hidden>
+      <a href="#home">Home <span>首页</span></a>
+      <a href="#work">Work <span>作品</span></a>
+      <a href="#limde">Case 01 <span>淋de. 闽南茶小程序</span></a>
+      <a href="#index">Index <span>获奖与经历</span></a>
+      <a href="#about">About <span>关于我</span></a>
+      <div class="settings"><button id="mode">平铺作品</button><button id="pause">暂停动效</button></div>
+    </nav>
+  </header>
+  <div class="signature" aria-hidden="true"><span>form</span><span>motion</span></div>
+  <main>
+    <section id="home" aria-labelledby="name">
+      <div class="scene" aria-hidden="true"></div>
+      <canvas id="ink" aria-hidden="true"></canvas>
+      <div class="cover" lang="en">
+        <h1 class="melt" id="name">AI Po<span class="kern">rt</span>folio</h1>
+        <div class="side">
+          <p class="micro location">Seeking roles in<br>Xiamen, China</p>
+          <div class="role">
+            <p class="micro">Digital Media<br>Art Student</p>
+            <p class="discipline"><span class="melt">Motion,</span> <span class="melt">Web</span> <span class="melt">&amp; AI</span></p>
+          </div>
+          <p class="micro availability">Open to<br>work</p>
+        </div>
+      </div>
+    </section>
+    <section id="work" aria-label="作品预览">
+      <div class="year">2026</div>
+      <div id="space">
+        <div class="wheel"><h2 class="melt" lang="en">Work</h2></div>
+      </div>
+      <div class="hint" lang="en">Drag to spin<br>Click to explore</div>
+      <a class="spotlight" href="#limde" aria-label="进入淋de. 互动案例，体验茶签盲盒与未来茶信">
+        <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#tea-window"/></svg>
+        <span><small lang="en">Featured project　01</small><b>淋de. <span>茶签盲盒与未来茶信</span></b></span>
+        <span class="diagonal" aria-hidden="true">↘</span>
+      </a>
+      <button class="grid-exit" hidden>返回球面 ↗</button>
+    </section>
+    <section id="limde" tabindex="-1" aria-labelledby="tea-title">
+      <svg class="tea-pattern" aria-hidden="true" viewBox="0 0 100 100"><use href="#tea-window"/></svg>
+      <div class="tea-copy">
+        <div class="tea-eyebrow"><a href="#work" aria-label="返回 Work">↑ Work</a><span>01 / Product Design</span></div>
+        <h2 id="tea-title"><span class="lim-word">淋<b>de.</b></span><span>开完盲盒，<br>用户为什么还会回来？</span></h2>
+        <p>我想让人记住抽到的那泡漳州茶。于是，我把茶名印在信纸上。抽完签，给自己写封信，盖上闽南花窗印，约好七天后再拆。</p>
+        <div class="tea-meta">小程序产品设计　/　28 页交互原型　/　AI 辅助开发</div>
+        <div class="tea-links">
+          <a href="limde/index.html" target="_blank" rel="noopener">阅读完整案例 <span aria-hidden="true">↗</span></a>
+          <a href="limde/demo/open-box.html" target="_blank" rel="noopener" id="tea-new">单独试玩 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="tea-play">
+        <div class="tea-switch" role="group" aria-label="切换试玩起点">
+          <button data-scene="open-box.html" aria-pressed="true">抽茶签</button>
+          <button data-scene="open-box.html#letter" aria-pressed="false">写茶信</button>
+          <button data-scene="tea-box.html" aria-pressed="false">逛茶铺</button>
+        </div>
+        <div class="tea-frame"><iframe title="淋de. 互动原型，抽茶签" src="limde/demo/open-box.html" loading="lazy"></iframe></div>
+        <small>茶信仅存本机浏览器，请用示例文字。交易为模拟体验。</small>
+      </div>
+    </section>
+    <section id="index" aria-labelledby="index-title">
+      <h2 id="index-title" lang="en"><span class="melt">Awards</span> <span class="melt">&amp; Experience</span></h2>
+      <div class="columns" lang="en" aria-hidden="true"><span>No.</span><span>Project</span><span>Field</span><span>Highlights</span><span>Info</span></div>
+      <div id="rows">
+        <a class="entry tea-entry" href="#limde"><small>01</small><strong>淋de. 闽南茶</strong><span>Product Design</span><em>体验茶签与茶信</em><small>↗</small></a>
+      </div>
+      <div id="about">
+        <h3 lang="en">About</h3>
+        <div>
+          <p>我是一名数字媒体艺术专业的大四学生，希望在厦门从事 AI 产品相关工作。</p>
+          <p>我用 Figma 设计界面，用 Codex 开发网站，也用即梦和 ComfyUI 制作短片。目前在做一款 App。</p>
+          <div class="end"><span>淋de. 为交互原型 · 其余展图为 AI 演示素材</span><a href="#home">回到顶部 ↑</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="preview" aria-hidden="true"></div>
+  <dialog class="viewer" aria-labelledby="caption" aria-describedby="instructions">
+    <div class="viewer-bar">
+      <div id="caption" aria-live="polite"><span id="count"></span><b id="piece"></b></div>
+      <small>AI 生成 · 演示素材</small>
+      <button id="close" aria-label="关闭预览" title="关闭 (Esc)" autofocus>关闭
+        <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="art" id="art"></div>
+    <div class="viewer-bar viewer-bottom">
+      <button id="prev" aria-label="上一张" title="上一张 (←)"><svg viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></svg>上一张</button>
+      <div class="zoom" role="group" aria-label="缩放">
+        <button id="smaller" aria-label="缩小" title="缩小 (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="scale" title="还原大小 (0)" aria-label="还原到适合窗口的大小">100%</button>
+        <button id="larger" aria-label="放大" title="放大 (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <button id="next" aria-label="下一张" title="下一张 (→)">下一张<svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+    </div>
+    <p id="instructions" hidden>点击作品放大或还原，滚轮或加减键缩放，放大后可以拖动查看。按 0 还原，按 Esc 返回作品集。</p>
+  </dialog>
+  <dialog id="tea-confirm" aria-labelledby="tea-confirm-title" aria-describedby="tea-confirm-info">
+    <h3 id="tea-confirm-title">茶信还没盖章</h3>
+    <p id="tea-confirm-info">切换试玩入口后，这封信的内容会丢失。</p>
+    <form method="dialog">
+      <button value="stay" autofocus>继续写信</button>
+      <button value="leave">放弃并切换</button>
+    </form>
+  </dialog>
+  <script>// The optional opening gesture and comparison player share a pointer track.
+// Coordinates were measured in the public 60 fps preview on a 600 × 337.5 plane.
+// Only pointer input is supplied. Neither brush silhouettes nor card positions are stored.
+const examplePoint=(()=>{
+  const path=[
+    [54,98,252],[58,98,252],[62,98,252],[66,98,251],[70,100,250],
+    [74,102,246],[75,102,244],[76,104,242],[77,105,240],[78,107,236],
+    [80,110,228],[82,116,218],[84,123,204],[86,132,188],[88,143,170],
+    [90,158,155],[92,176,138],[94,197,121],[95,210,114],[96,224,109],
+    [97,237,106],[98,252,106],[99,270,110],[100,289,116],[101,305,125],
+    [102,317,136],[103,322,150],[104,320,169],[105,313,190],[106,301,210],
+    [107,285,226],[108,263,240],[109,239,250],[110,216,256],[111,198,255],
+    [112,180,247],[113,163,235],[114,149,221],[115,141,209],[116,139,198],
+    [117,145,191],[118,156,185],[120,185,175],[122,215,167],[124,239,159],
+    [126,260,152],[128,281,146],[130,298,141],[132,311,136],[134,322,134],
+    [136,330,131],[138,335,130],[140,338,128],[142,341,128],[144,342,127],
+    [146,343,127],[148,344,127],[150,344,127],[152,344,127],[154,344,127],
+    [156,344,127],[160,346,128],[164,349,130],[168,355,134],[172,367,142],
+    [180,400,164],[184,410,171],[188,416,175],[192,418,176],[196,419,177],
+    [268,419,177],[269,419,177],[270,417,177],[271,415,177],[272,412,177],
+    [273,406,177],[274,399,178],[275,389,178],[276,377,179],[277,361,179],
+    [278,342,180],[279,319,181],[280,296,182],[281,277,183],[282,261,184],
+    [283,249,184],[284,239,184],[285,232,185],[286,226,185],[287,223,185],
+    [288,221,185],[289,219,185],[290,219,185],[291,219,185],[292,219,185],
+    [293,219,185],[294,219,185],[295,219,185],[296,219,185],[297,220,185],
+    [298,220,185],[299,220,184],[300,221,184],[301,221,183],[302,222,183],
+    [303,224,183],[304,225,182],[306,228,180],[308,232,178],[310,236,175],
+    [312,242,171],[314,250,167],[316,259,162]
+  ]
+  return frame=>{
+    if(frame<=path[0][0])return path[0].slice(1)
+    let i=1
+    while(i<path.length-1&&frame>path[i][0])i++
+    const a=path[i-1],b=path[i],f=Math.min(1,(frame-a[0])/(b[0]-a[0]))
+    return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]
+  }
+})()
+</script>
+  <script>// Distances are measured in brush radii, velocities in cells per 1/60 second.
+// A coarse motion field carries a finer, signed ink mask. Both persist between frames.
+function makeLiquid(w,h,r) {
+  const s = 4, nx = Math.ceil(w/s)+4, ny = Math.ceil(h/s)+4, n=nx*ny
+  const vec=()=>new Float32Array(n)
+  let u=vec(), v=vec(), un=vec(), vn=vec()
+  let dye=new Float32Array(w*h), next=dye.slice()
+  let age=new Float32Array(w*h), nextAge=age.slice()
+  const twirlX=vec(),twirlY=vec(),curl=vec()
+  const driftX=vec(),driftY=vec(),carryX=vec(),carryY=vec()
+  let seed=87
+  function noise(){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0
+    return seed/2147483648-1
+  }
+  // Seed a small, divergence-free curl to break up thin edges as they dry.
+  const random=Float32Array.from({length:n},noise)
+  for(let i=nx+1;i<n-nx-1;i++){
+    twirlX[i]=random[i+nx]-random[i-nx]
+    twirlY[i]=random[i-1]-random[i+1]
+  }
+  // A second, much broader stream field carries quiet ink after the hand stops.
+  const stream=vec()
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=i*s/r,y=j*s/r
+    stream[j*nx+i]=Math.sin(2.15*x+1.16*y)+.83*Math.cos(2.88*y-1.77*x)+.49*Math.sin(3.57*x+4.43*y)
+  }
+  for(let k=nx+1;k<n-nx-1;k++){
+    driftX[k]=stream[k+nx]-stream[k-nx]
+    driftY[k]=stream[k-1]-stream[k+1]
+  }
+  // Track a conservative rectangle around wet paint. Most of a large canvas
+  // stays dry even during a long gesture.
+  const wet={left:w,top:h,right:0,bottom:0}
+  function dry(){
+    wet.left=w;wet.top=h;wet.right=wet.bottom=0
+  }
+  function include(left,top,right,bottom){
+    wet.left=Math.min(wet.left,left);wet.top=Math.min(wet.top,top)
+    wet.right=Math.max(wet.right,right);wet.bottom=Math.max(wet.bottom,bottom)
+  }
+  let mx=0,my=0,wake=0,flow=0,pressure=0
+  function reset(){
+    mx=my=wake=flow=pressure=0
+    dry()
+    age.fill(0)
+    u.fill(0);v.fill(0);dye.fill(-1)
+  }
+  reset()
+  function lerpField(a,w,x,y){
+    const i=x|0,j=y|0, k=i+j*w
+    x-=i;y-=j
+    const l=a[k]+x*(a[k+1]-a[k])
+    return l+(a[k+w]+x*(a[k+w+1]-a[k+w])-l)*y
+  }
+  function splat(x,y,dx,dy,size,curlGain){
+    const span=r*size/s
+    const l=Math.max(1,Math.floor(x-2.45*span)),t=Math.max(1,Math.floor(y-2.45*span))
+    const b=Math.min(ny-1,y+2.45*span),right=Math.min(nx-1,x+2.45*span)
+    for(let j=t;j<b;j++){
+      const yy=(j-y)/span
+      for(let i=l,k=j*nx+i;i<right;i++,k++){
+        const xx=(i-x)/span
+        const weight=Math.exp(-xx*xx-yy*yy)
+        const curl=curlGain*(dy*xx-dx*yy)
+        u[k]+=(dx+curl*yy)*weight
+        v[k]+=(dy-curl*xx)*weight
+      }
+    }
+  }
+  function eddy(x,y,gain){
+    const span=1.26*r/s
+    const l=Math.max(1,Math.floor(x-2.4*span)),t=Math.max(1,Math.floor(y-2.4*span))
+    const b=Math.min(ny-1,y+2.4*span),right=Math.min(nx-1,x+2.4*span)
+    for(let j=t;j<b;j++){
+      const yy=(j-y)/span
+      for(let i=l,k=j*nx+i;i<right;i++,k++){
+        const xx=(i-x)/span
+        const weight=gain*Math.exp(-xx*xx-yy*yy)
+        u[k]+=yy*weight
+        v[k]-=xx*weight
+      }
+    }
+  }
+  // The footprint has a leading edge, two shoulders and a trailing end.
+  // Use the tangent of the stroke so the asymmetry follows the hand, even in reverse.
+  function mark(x,y,width,ux,uy,tension,square,density,preview){
+    const rr=width*r
+    // Sample wet paint beyond both shoulders. A returning tip can draw a short
+    // bridge to an older rim without inflating the entire footprint.
+    function rim(side){
+      const a=Math.round(x+r*(1.07*ux-side*1.16*uy))
+      const b=Math.round(y+r*(1.07*uy+side*1.16*ux)),q=a+b*w
+      return (a>=0&&a<w&&b>=0&&b<h&&age[q]>10)?Math.min(1,Math.max(0,(dye[q]+.06)*3))*tension:0
+    }
+    const contact=tension>0?Math.min(1,Math.max(0,(width-.82)*6)):0
+    const plus=contact*rim(1),minus=contact*rim(-1)
+    const l=Math.max(0,Math.floor(x-rr*1.46)),top=Math.max(0,Math.floor(y-rr*1.46))
+    const right=Math.min(w,Math.ceil(x+rr*1.46)),bottom=Math.min(h,Math.ceil(y+rr*1.46))
+    include(l,top,right,bottom)
+    for(let j=top;j<bottom;j++){
+      const yy=(j-y)/rr, y2=yy*yy
+      for(let i=l,k=j*w+l;i<right;i++,k++){
+        const xx=(i-x)/rr,x2=xx*xx,along=xx*ux+yy*uy
+        const across=yy*ux-xx*uy
+        const tip=tension*(.18*along*along+.22*along*across*across)
+        const side=across>0?plus:minus
+        const join=side?1.92*side*Math.max(0,1-2.08*((along-.865)**2+(Math.abs(across)-.87)**2))**2:0
+        const d=(1-x2-y2-tip+square*Math.min(x2,1)*Math.min(y2,1)+join)*density
+        if(d>dye[k]){
+          if(preview){
+            if(!tag[k]){tag[k]=1;backup[k]=dye[k];indices[changed++]=k}
+          }else age[k]=0
+          dye[k]=d
+        }
+      }
+    }
+  }
+  // Extra pointer samples on 90/120/144 Hz monitors are drawn immediately.
+  // Roll back this temporary tip after paint so the simulation gets one impulse per tick.
+  const tag=new Uint8Array(w*h),backup=new Float32Array(w*h),indices=new Uint32Array(w*h)
+  let changed=0,savedBounds=null
+  function restore(){
+    if(savedBounds){Object.assign(wet,savedBounds);savedBounds=null}
+    while(changed){const k=indices[--changed];tag[k]=0;dye[k]=backup[k]}
+  }
+  function trace(x,y,dx,dy,preview=false,force){
+    if(preview&&!savedBounds)savedBounds={...wet}
+    const distance=Math.hypot(dx,dy)
+    const speed=force??distance/r
+    const count=Math.max(1,Math.ceil(distance*6/r))
+    const next=force==null?pressure+.34*(Math.min(1,speed)-pressure):pressure
+    // A fast sweep thins at the leading edge, preserving space inside a tight loop.
+    const flick=Math.min(1,Math.max(0,(speed-.53)*1.75))
+    const width=1.135-.12*next-.42*Math.max(0,next-.49)-.084*flick
+    const square=.68*Math.max(0,1-5*speed)**2
+    const density=1/(1+.063*Math.min(2,speed*speed*4)+.73*Math.max(0,next-.55))
+    const ux=dx/(distance||1),uy=dy/(distance||1),tension=Math.min(1,speed*2)
+    for(let j=1;j<=count;j++){
+      const f=1-j/count
+      mark(x-dx*f-.094*r,y-dy*f-.05*r,width,ux,uy,tension,square,density,preview)
+    }
+  }
+  function deposit(x,y,dx,dy,via){
+    // Preserve every corner, including several samples delivered in one pointer event.
+    const speed=Math.hypot(dx,dy)/r
+    pressure+=.34*(Math.min(1,speed)-pressure)
+    if(via?.length){
+      let px=x-dx,py=y-dy
+      for(const p of via){
+        trace(p.x,p.y,p.x-px,p.y-py,false,speed)
+        px=p.x;py=p.y
+      }
+      trace(x,y,x-px,y-py,false,speed)
+    }else trace(x,y,dx,dy,false,speed)
+    // Keep the line connected through a fast sweep, but limit the energy of a single event.
+    const limit=Math.max(1,speed/.82)
+    dx/=limit;dy/=limit
+    if(speed>.001){
+      const m=Math.max(1,Math.ceil(Math.min(speed,.82)/.55))
+      for(let j=0;j<m;j++){
+        const f=(j+.5)/m
+        splat((x-dx*f)/s+2,(y-dy*f)/s+2,.11*dx/s/m,.11*dy/s/m,.65,2)
+      }
+      // The near side and far side of a bend travel at different speeds.
+      // Spread a second, wider impulse behind the tip using the incoming tangent.
+      const dist=Math.hypot(mx,my)
+      const bend=(mx*dy-my*dx)/Math.max(.015*r*r,dist*Math.hypot(dx,dy))
+      // Feed circulation in front of the turn. A braking stroke carries
+      // the older film with it, away from the still-wet leading edge.
+      eddy((x+1.85*dx)/s+2,(y+1.85*dy)/s+2,.052*bend*Math.min(dist,Math.hypot(dx,dy))/s)
+      const brake=Math.max(0,pressure-speed)
+      if(brake>0)splat((x-2*mx)/s+2,(y-2*my)/s+2,.05*my*brake/s,-.51*mx*brake/s,1.4,.19)
+      const spin=.017*bend*Math.min(1,dist/(r*.48))/s/.48
+      // A tight turn leaves a curl on the inner shoulder. This carries the
+      // older ink through the turn, even after the tip has doubled back.
+      const hand=Math.sign(bend)||Math.sign(mx),side=((.28*bend+.031*hand)*Math.min(1,pressure*2.55))*Math.max(0,hand*mx+.12*my)/(r*s)
+      if(side) splat((x-2.44*mx-hand*1.7*my)/s+2,(y-2.44*my+hand*1.7*mx)/s+2,side*my,-side*mx,.82,.45)
+      // A second pair of counter-rotating eddies pulls the edges into the wake.
+      const trail=(.009+.067*Math.max(0,pressure-.49))/s
+      splat((x-1.5*dx)/s+2,(y-1.5*dy)/s+2,dx*trail,dy*trail,1.18,2)
+      const lift=.017*Math.min(1,speed/.64)/s
+      splat((x-dx-.65*dy)/s+2,(y-dy+.65*dx)/s+2,dy*lift,-dx*lift,1.84,.48)
+      splat((x-3.25*mx)/s+2,(y-3.25*my)/s+2,spin*my+.029*mx/s,-spin*mx+.029*my/s,1.84,.48)
+    }
+    mx+=(dx-mx)*.24;my+=(dy-my)*.24
+    wake=0
+  }
+  // Backtrace the motion field, then use the transported velocity to advect the ink.
+  function step(){
+    let travel=0
+    const evaporation=.00625+.00053*Math.min(40,Math.max(0,++wake-8))
+    if(wake>5)mx=my=pressure=0
+    flow+=.031
+    const still=Math.min(1,Math.max(0,wake-2)/15)
+    const drift=r*(.00165+still*(.010+.003*Math.sin(flow))),grain=.097
+    const ripple=still*.26*Math.sin(3*flow)
+    // Restore circulation lost to interpolation along the two sides of a turn.
+    for(let k=nx+1;k<n-nx-1;k++)curl[k]=.5*(v[k+1]-v[k-1]-u[k+nx]+u[k-nx])
+    for(let j=1;j<ny-1;j++){
+      for(let i=1,k=j*nx+1;i<nx-1;i++,k++){
+        const x=Math.max(0,Math.min(nx-1.001,i-u[k])),y=Math.max(0,Math.min(ny-1.001,j-v[k]))
+        const gx=Math.abs(curl[k+1])-Math.abs(curl[k-1])
+        const gy=Math.abs(curl[k+nx])-Math.abs(curl[k-nx])
+        const f=(.034+.071*still)*curl[k]/Math.sqrt(gx*gx+gy*gy+.000025)
+        un[k]=lerpField(u,nx,x,y)*.939+f*gy
+        vn[k]=lerpField(v,nx,x,y)*.939-f*gx
+        carryX[k]=s*un[k]+grain*twirlX[k]+drift*(driftX[k]+ripple*driftY[k])
+        carryY[k]=s*vn[k]+grain*twirlY[k]+drift*(driftY[k]-ripple*driftX[k])-.0007*r
+        travel=Math.max(travel,Math.abs(carryX[k]),Math.abs(carryY[k]))
+      }
+    }
+    let tmp=u;u=un;un=tmp;tmp=v;v=vn;vn=tmp
+    if(!wet.right)return
+    const pad=1+Math.ceil(travel)
+    const l=Math.max(0,wet.left-pad),top=Math.max(0,wet.top-pad)
+    const right=Math.min(w,wet.right+pad),bottom=Math.min(h,wet.bottom+pad)
+    dry()
+    next.fill(-1);nextAge.fill(0)
+    for(let j=top;j<bottom;j++){
+      let first=w,end=0
+      const yi=2+(j>>2),fy=(j%4)/s
+      for(let i=l,k=j*w+l;i<right;i++,k++){
+        const q=yi*nx+2+(i>>2),fx=(i%4)/s
+        const a=(1-fx)*(1-fy),b=fx*(1-fy),c=(1-fx)*fy,d=fx*fy
+        const vx=carryX[q]*a+carryX[q+1]*b+carryX[q+nx]*c+carryX[q+nx+1]*d
+        const vy=carryY[q]*a+carryY[q+1]*b+carryY[q+nx]*c+carryY[q+nx+1]*d
+        const x=Math.max(0,Math.min(w-1.001,i-vx))
+        const y=Math.max(0,Math.min(h-1.001,j-vy))
+        const shear=Math.min(1,(vx*vx+vy*vy)*25/(r*r))
+        // Carry age with the paint. Fresh input cannot keep an old loop alive.
+        const life=nextAge[k]=lerpField(age,w,x,y)+1
+        const loss=Math.max(evaporation,Math.min(.042,(life-40)*.00076))
+        next[k]=Math.max(-1,lerpField(dye,w,x,y)-loss-.003*shear)
+        if(next[k]>-.34){first=Math.min(first,i);end=i+1}
+      }
+      if(end)include(first,j,end,j+1)
+    }
+    tmp=next;next=dye;dye=tmp
+    tmp=nextAge;nextAge=age;age=tmp
+  }
+  // Present partial ticks on fast displays without changing the fixed-step solver.
+  // Reuse its spare buffer. Only the moving boundary needs another backtrace.
+  function display(fraction){
+    if(fraction<.035||!wet.right)return dye
+    next.set(dye)
+    for(let j=wet.top;j<wet.bottom;j++){
+      const gy=2+j/s
+      for(let i=wet.left,k=j*w+i;i<wet.right;i++,k++){
+        if(tag[k]||Math.abs(dye[k])>.55||age[k]<.5)continue
+        const gx=2+i/s
+        const x=Math.max(0,Math.min(w-1.001,i-fraction*lerpField(carryX,nx,gx,gy)))
+        const y=Math.max(0,Math.min(h-1.001,j-fraction*lerpField(carryY,nx,gx,gy)))
+        const loss=Math.max(.00625+.00053*Math.min(40,Math.max(0,wake-7)),Math.min(.042,(age[k]-39)*.00076))
+        next[k]=lerpField(dye,w,x,y)-fraction*loss
+      }
+    }
+    return next
+  }
+  return {step,reset,trace,restore,deposit,display,wet,get mask(){return dye}}
+}
+</script>
+  <script>// The ink itself and the orbiting panels run independently of the lettering.
+function createInk(hero, photo, reduced) {
+  const canvas=hero.querySelector('canvas'), ctx=canvas.getContext('2d')
+  const scene=hero.querySelector('.scene')
+  // Bake two small focus planes once per photograph. Re-rasterizing a large
+  // moving blur every frame can block pointer input during a fast stroke.
+  function prepareDepth(layer,url,ratio,[u,v],span){
+    const planes=[54,22].map(size=>{
+      const plane=document.createElement('canvas')
+      plane.className='defocus'
+      plane.width=size
+      plane.height=Math.round(size/ratio)
+      layer.append(plane)
+      return plane
+    })
+    const src=new Image()
+    src.decoding='async'
+    src.onload=()=>{
+      const {naturalWidth:w,naturalHeight:h}=src
+      for(const plane of planes){
+        const g=plane.getContext('2d',{willReadFrequently:true})
+        g.imageSmoothingQuality='high'
+        g.drawImage(src,u*w,v*h,span*w,span*h,0,0,plane.width,plane.height)
+      }
+    }
+    src.src=url
+  }
+  const films=[9,6,1,0].map((n,i)=>{
+    const panel=document.createElement('div')
+    panel.className='film'
+    panel.append(photo(n,prepareDepth))
+    panel.firstChild.style.animationDelay=(-i*4)+'s'
+    scene.append(panel)
+    return panel
+  })
+  const tick=1000/60
+  let w,h,liquid,pixels,alpha,previous,width,height,base
+  let visible=true,preview=!reduced,origin,clock=0,lastOrbit=-100
+  let time=null,brush=null,last=null,lastPaint=-Infinity,painted=false,stroke=0
+  const queue=[]
+  let openingFrame=54,firstInput=false
+
+  // One circuit. Panels pass close to the centre before receding out of focus.
+  const loop=[
+    [.5,.498,1],[.485,.49,1],[.425,.462,.99],[.333,.415,.82],
+    [.246,.338,.62],[.183,.225,.42],[.219,.089,.32],[.262,-.073,.24],
+    [.37,-.29,.18],[.51,-.31,.15],[.67,-.23,.12],[.81,-.17,.1],
+    [.98,-.095,.1],[1.12,.12,.12],[1.12,.39,.14],[1.01,.605,.21],
+    [.89,.738,.29],[.78,.86,.37],[.71,.927,.46],[.689,.878,.55],
+    [.665,.722,.75],[.625,.621,.93],[.58,.565,.99],[.528,.523,1]
+  ]
+  function orbit(){
+    films.forEach((el,i)=>{
+      const f=(clock-2470)/870+i*6+24,n=Math.floor(f),u=f-n
+      const at=k=>loop[(n+k)%24]
+      const curve=j=>{
+        const a=at(-1)[j],b=at(0)[j],c=at(1)[j],d=at(2)[j]
+        return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
+      }
+      const x=width*curve(0), y=height*curve(1), z=curve(2)
+      el.style.transform='translate3d('+(x-base*.5)+'px,'+(y-base*9/32)+'px,0) scale('+(.79+.21*z)+')'
+      const [soft,far]=el.firstChild.children
+      soft.style.opacity=Math.min(1,Math.max(0,(.85-z)/.24))
+      far.style.opacity=Math.min(1,Math.max(0,(.61-z)/.4))
+      el.style.zIndex=Math.round(30*z)
+    })
+    lastOrbit=clock
+  }
+  function clear(){
+    brush=last=null
+    queue.length=0
+    time=null
+    lastPaint=-Infinity
+    painted=false
+    previous=null
+    liquid.reset()
+    ctx.fillStyle='#0d0d0d'
+    ctx.fillRect(0,0,w*2,h*2)
+  }
+  function rewind(t=0){
+    clock=t;preview=false;origin=undefined
+    clear()
+    orbit()
+  }
+  function resize(){
+    width=hero.clientWidth
+    height=hero.clientHeight
+    base=Math.max(width*.306,Math.min(width*.68,height*.35))
+    for(const el of films){
+      el.style.width=base+'px'
+      el.style.height=(base*9/16)+'px'
+    }
+    const q=Math.min(432/width,540/height,1)
+    w=Math.max(2,Math.round(width*q));h=Math.max(2,Math.round(height*q))
+    canvas.width=w*2;canvas.height=h*2
+    liquid=makeLiquid(w,h,Math.min(w*.074,Math.max(w*.065,h*.097)))
+    pixels=ctx.createImageData(w*2,h*2);alpha=pixels.data
+    for(let i=0;i<alpha.length;i+=4)alpha[i]=alpha[i+1]=alpha[i+2]=13
+    clear()
+    orbit()
+    if(reduced){
+      liquid.deposit(.47*w,.46*h,0,0)
+      paint()
+    }
+  }
+  // Interpolate before thresholding so the wet edge stays smooth on large displays.
+  function paint(fraction=0){
+    const d=liquid.display(fraction),row=w*8,bounds=liquid.wet
+    // Include the previous outline to fully cover the receding tail.
+    const old=previous||bounds
+    const left=Math.max(0,Math.min(bounds.left,old.left)-1)
+    const top=Math.max(0,Math.min(bounds.top,old.top)-1)
+    const right=Math.max(old.right,bounds.right),bottom=Math.max(old.bottom,bounds.bottom)
+    previous={...bounds}
+    if(right<=left||bottom<=top)return
+    for(let j=top;j<bottom;j++){
+      const down=j===h-1?0:w
+      for(let i=left,k=j*w+left,p=j*row*2+left*8+3;i<right;i++,k++,p+=8){
+        const right=+(i<w-1),a=d[k],b=d[k+right],c=d[k+down],e=d[k+right+down]
+        alpha[p]=128-3200*a
+        alpha[p+4]=128-1600*(a+b)
+        alpha[p+row]=128-1600*(a+c)
+        alpha[p+row+4]=128-800*(a+b+c+e)
+      }
+    }
+    ctx.putImageData(pixels,0,0,left*2,top*2,(right-left)*2,(bottom-top)*2)
+    painted=true
+  }
+  function sample(u,v,t){
+    const prior=queue.at(-1)||last
+    // A missing animation frame is not a lift of the pen. Only break the
+    // path when the pointer actually rested, left the page or changed tabs.
+    if(prior&&t-prior.t>100&&(t-time<75||t-prior.t>750))stroke++
+    if(prior&&prior.t>t)return
+    queue.push({x:w*u,y:h*v,t,id:stroke})
+    if(time===null)time=t-tick
+  }
+  function advance(t){
+    liquid.step()
+    let p=null,via
+    function append(sample){
+      if(p&&p.id===sample.id)(via??=[]).push(p)
+      else if(p)via=null
+      p=sample
+      if(!brush||brush.id!==p.id)brush=p
+    }
+    while(queue.length&&queue[0].t<=t+.001)append(last=queue.shift())
+    const q=queue[0]
+    if(last&&q&&q.id===last.id&&q.t>last.t&&t>last.t+.001){
+      const a=(t-last.t)/(q.t-last.t)
+      append({x:last.x+(q.x-last.x)*a,y:last.y+(q.y-last.y)*a,id:last.id})
+    }
+    if(!p)return
+    liquid.deposit(p.x,p.y,p.x-brush.x,p.y-brush.y,via)
+    brush=p
+    lastPaint=t
+  }
+  function input(e){
+    if(window.reviewing||!visible||(e.pointerType==='touch'&&e.type==='pointermove'))return
+    if(!firstInput){
+      firstInput=true
+      hero.classList.add('engaged')
+    }
+    if(preview){preview=false;stroke++}
+    const rect=hero.getBoundingClientRect()
+    const events=e.getCoalescedEvents?.()||[]
+    for(const p of events.length?events:[e]){
+      sample((p.clientX-rect.left)/rect.width,(p.clientY-rect.top)/rect.height,p.timeStamp)
+    }
+  }
+  hero.addEventListener('pointermove',input,{passive:true})
+  hero.addEventListener('pointerdown',input,{passive:true})
+  hero.addEventListener('pointerleave',()=>{stroke++})
+  window.addEventListener('blur',()=>{stroke++})
+  resize()
+  function render(t,dt,playing,shown){
+    visible=shown
+    if(!shown){
+      if(time!==null)clear()
+      preview=false
+      return
+    }
+    if(origin===undefined)origin=t
+    if(!playing)preview=false
+    if(playing)clock+=dt
+    if(preview){
+      clock=t-origin
+      while(openingFrame<=147&&openingFrame*tick<=clock+.001){
+        const [x,y]=examplePoint(openingFrame)
+        const aspect=Math.min(1,width*.69/height)
+        sample(x/600,.5+(y/337.5-.5)*aspect,origin+openingFrame*tick)
+        openingFrame++
+      }
+      if(openingFrame>147){preview=false;stroke++}
+    }
+    if(time===null)return
+    // Browser pointer samples can be newer than the start of this display frame.
+    if(queue.length)t=Math.max(t,queue.at(-1).t)
+    if(!queue.length&&t-lastPaint>1560&&painted){clear();return}
+    // In a live tab, recover from a suspended frame without stalling pointer input.
+    // A seek in comparison mode must instead integrate the entire elapsed stroke.
+    if(!window.reviewing&&t-time>105){
+      if(t-time>750)brush=last=null
+      time=t-tick*2
+      // Keep enough recent coalesced points for corners without replaying
+      // an entire backlog of simulation steps after a suspended tab.
+      if(queue.length>16)queue.splice(0,queue.length-16)
+    }
+    if(playing&&clock-lastOrbit>=15&&(queue.length||liquid.wet.right))orbit()
+    let changed=false
+    while(time+tick<=t+.003){
+      time+=tick
+      advance(time)
+      changed=true
+    }
+    // Present the remaining fraction of a tick immediately on high-refresh
+    // displays. Apply momentum only in advance(), once per simulation step.
+    let tip=brush
+    for(const p of queue){
+      if(p.t>t)break
+      if(tip?.id!==p.id)tip=p
+      liquid.trace(p.x,p.y,p.x-tip.x,p.y-tip.y,true)
+      tip=p
+      changed=true
+    }
+    const fraction=Math.max(0,Math.min(1,(t-time)/tick))
+    if(changed||(liquid.wet.right&&fraction>.035)){
+      paint(fraction)
+      liquid.restore()
+    }
+  }
+  return {resize,render,sample,rewind}
+}
+</script>
+  <script>// One uninterrupted move from a tangent plane on the sphere to a flat artwork.
+// The sphere is frozen by the main loop while the native dialog is open.
+function createViewer(dialog,{count,item,cover,paused,resume}){
+  const node=id=>dialog.querySelector('#'+id)
+  const art=node('art'), smaller=node('smaller'),larger=node('larger')
+  const fit=()=>({scale:1,x:0,y:0})
+  const limits=[.5,.67,.8,1,1.25,1.5,2,2.5,3,4]
+  const pointers=new Map()
+  let current=fit(),goal=fit(),index=0,sheet,source,flight,slide,drag,pinch
+  let frame=0,previous=0,closing=false,busy=false
+  const bound=(v,min,max)=>Math.max(min,Math.min(max,v))
+  function clamp(view){
+    const dx=Math.max(0,(sheet.offsetWidth*view.scale-art.clientWidth)/2)
+    const dy=Math.max(0,(sheet.offsetHeight*view.scale-art.clientHeight)/2)
+    return {scale:view.scale,x:bound(view.x,-dx,dx),y:bound(view.y,-dy,dy)}
+  }
+  function camera(view){
+    return 'translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')'
+  }
+  function paint(){
+    sheet.style.transform=camera(current)
+    art.classList.toggle('zoomed',current.scale>1.001)
+    const percentage=Math.round(current.scale*100)+'%'
+    const reset=node('scale')
+    if(reset.textContent!==percentage){
+      reset.textContent=percentage
+      reset.setAttribute('aria-label','当前 '+percentage+'，还原到适合窗口的大小')
+    }
+    smaller.disabled=goal.scale<=limits[0]
+    larger.disabled=goal.scale>=limits.at(-1)
+  }
+  function stop(){
+    cancelAnimationFrame(frame)
+    frame=previous=0
+  }
+  function tick(t){
+    const dt=previous?Math.max(0,t-previous):16
+    previous=t
+    const blend=1-Math.exp(-dt/58)
+    let done=true
+    for(const key of ['scale','x','y']){
+      const delta=goal[key]-current[key]
+      if(Math.abs(delta)<(key==='scale'?.0008:.1))current[key]=goal[key]
+      else{current[key]+=delta*blend;done=false}
+    }
+    paint()
+    if(done)stop()
+    else frame=requestAnimationFrame(tick)
+  }
+  function move(view,immediate=false){
+    goal=clamp(view)
+    if(immediate||paused()){
+      stop()
+      current={...goal}
+      paint()
+    }else if(!frame)frame=requestAnimationFrame(tick)
+  }
+  // Zoom about the pointer, not just the centre of the viewport.
+  function local(x,y){
+    const box=art.getBoundingClientRect()
+    return {x:x-box.left-box.width/2,y:y-box.top-box.height/2}
+  }
+  function zoom(scale,p={x:0,y:0},start=goal,anchor=p,direct=false){
+    if(closing)return
+    settle()
+    scale=bound(scale,limits[0],limits.at(-1))
+    const k=scale/start.scale
+    move({scale,x:p.x-(anchor.x-start.x)*k,y:p.y-(anchor.y-start.y)*k},direct)
+  }
+  function step(sign){
+    const stops=sign>0?limits:[...limits].reverse()
+    const next=stops.find(s=>(s-goal.scale)*sign>.001)
+    if(next!=null)zoom(next)
+  }
+  function choose(i){
+    source?.classList.remove('lifted')
+    index=(i+count)%count
+    const entry=item(index)
+    source=entry.button
+    source.classList.add('lifted')
+    node('count').textContent=String(index+1).padStart(2,'0')+' / '+count
+    node('piece').textContent=entry.title
+    sheet=cover(index)
+    art.replaceChildren(sheet)
+    current=fit()
+    goal=fit()
+    paint()
+  }
+  // Match the projected size, depth and rotation of the source card exactly.
+  // The grid also opens from its thumbnail, without a tangent rotation.
+  function endpoints(){
+    const rect=art.getBoundingClientRect(), start=source.getBoundingClientRect()
+    const {pose}=item(index),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2
+    const w=sheet.offsetWidth,h=sheet.offsetHeight
+    if(!pose){
+      const end=camera(current)
+      const x=start.left+start.width/2-cx,y=start.top+start.height/2-cy
+      if(start.bottom<0||start.top>innerHeight)return ['scale(.75)',end,camera(fit())]
+      return ['translate3d('+x+'px,'+y+'px,0) scale('+start.width/w+','+start.height/h+')',end,camera(fit())]
+    }
+    const wheel=source.parentElement.getBoundingClientRect()
+    const dx=wheel.left+wheel.width/2-cx,dy=wheel.top+wheel.height/2-cy
+    const {x,y,z,radius,tilt,turn,lat,scale}=pose
+    const a=Math.atan2(Math.sin(turn),Math.cos(turn))
+    const sx=source.offsetWidth*scale/w,sy=source.offsetHeight*scale/h
+    const small=`translate3d(${dx}px,${dy}px,0) perspective(${3*radius}px) translate3d(${x}px,${y}px,${z}px) rotateX(${tilt}rad) rotateY(${a}rad) rotateX(${lat}rad) scale(${sx},${sy})`
+    const flatView=v=>`translate3d(${v.x}px,${v.y}px,0) perspective(5000px) translate3d(0,0,0) rotateX(0rad) rotateY(0rad) rotateX(0rad) scale(${v.scale},${v.scale})`
+    return [small,flatView(current),flatView(fit())]
+  }
+  function settle(){
+    if(closing)return
+    flight?.cancel()
+    slide?.cancel()
+    flight=slide=null
+    art.classList.remove('flying')
+  }
+  function fly(out){
+    const finish=()=>{
+      if(out){
+        source.classList.remove('lifted')
+        dialog.close()
+        cleanup()
+      }else settle()
+    }
+    if(paused()||!sheet.animate)return finish()
+    const [small,large,full]=endpoints()
+    const low={transform:small,opacity:Number(getComputedStyle(source).opacity)}
+    const high={transform:large,opacity:1}
+    art.classList.add('flying')
+    // At high zoom, straighten the crop before tilting it. Otherwise the
+    // projected near edge can sweep past the camera at the start of closing.
+    const detail=out&&current.scale>1.08
+    const path=detail?[
+      {...high,easing:'cubic-bezier(.28,.02,.28,.94)'},
+      {transform:full,opacity:1,offset:.25+.09*Math.log2(current.scale),easing:'cubic-bezier(.36,.02,.17,1)'},
+      low
+    ]:out?[high,low]:[low,high]
+    flight=sheet.animate(path,{
+      duration:detail?590:out?450:570,
+      easing:detail?'linear':out?'cubic-bezier(.52,.02,.17,1)':'cubic-bezier(.21,.82,.22,1)',
+      fill:'both'
+    })
+    flight.onfinish=finish
+  }
+  function open(i){
+    if(busy)return
+    busy=true
+    choose(i)
+    dialog.showModal()
+    // Measure the open dialog once before fading in the two control rows.
+    art.getBoundingClientRect()
+    dialog.classList.add('show')
+    fly(false)
+  }
+  function resetPointers(){
+    drag=pinch=null
+    pointers.clear()
+    art.classList.remove('panning')
+  }
+  function cleanup(){
+    if(!busy)return
+    closing=false
+    settle()
+    stop()
+    resetPointers()
+    source.classList.remove('lifted')
+    dialog.classList.remove('show')
+    art.replaceChildren()
+    resume()
+    busy=false
+  }
+  function close(){
+    if(!busy||closing)return
+    stop()
+    resetPointers()
+    if(flight){
+      // Escape during the opening movement reverses it from the current frame.
+      closing=true
+      dialog.classList.remove('show')
+      flight.onfinish=()=>{source.classList.remove('lifted');dialog.close();cleanup()}
+      flight.reverse()
+      return
+    }
+    settle()
+    closing=true
+    dialog.classList.remove('show')
+    fly(true)
+  }
+  function change(direction){
+    if(closing)return
+    settle()
+    stop()
+    resetPointers()
+    choose(index+direction)
+    if(!paused()&&sheet.animate)slide=sheet.animate([
+      {opacity:0,transform:'translateX('+direction*34+'px) scale(.985)'},
+      {opacity:1,transform:'none'}
+    ],{duration:275,easing:'cubic-bezier(.16,.8,.28,1)'})
+  }
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close()})
+  dialog.addEventListener('close',()=>{if(!dialog.open)cleanup()})
+  dialog.addEventListener('click',e=>{
+    if(e.target.classList.contains('viewer-bar'))close()
+  })
+  node('close').onclick=close
+  node('prev').onclick=()=>change(-1)
+  node('next').onclick=()=>change(1)
+  smaller.onclick=()=>step(-1)
+  larger.onclick=()=>step(1)
+  node('scale').onclick=()=>zoom(1)
+  dialog.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||closing)return
+    switch(e.key){
+      case 'ArrowLeft':change(-1);break
+      case 'ArrowRight':change(1);break
+      case '+':case '=':step(1);break
+      case '-':step(-1);break
+      case '0':zoom(1);break
+      default:return
+    }
+    e.preventDefault()
+  })
+  art.addEventListener('wheel',e=>{
+    e.preventDefault()
+    if(pointers.size||closing)return
+    const unit=[1,16,art.clientHeight][e.deltaMode]||1
+    const power=bound(-e.deltaY*unit*(e.ctrlKey?.009:.0022),-.42,.42)
+    zoom(goal.scale*Math.exp(power),local(e.clientX,e.clientY))
+  },{passive:false})
+
+  function pair(){
+    const [a,b]=pointers.values()
+    return {distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2}
+  }
+  art.onpointerdown=e=>{
+    if(closing||e.button!==0||pointers.size>=2)return
+    settle()
+    // Catch a zoom in progress, snapping the last 2% so an immediate pan
+    // after tapping a preset doesn't leave a fractional zoom level.
+    move(Math.abs(goal.scale-current.scale)<.02*goal.scale?goal:current,true)
+    const p=local(e.clientX,e.clientY)
+    pointers.set(e.pointerId,p)
+    art.setPointerCapture(e.pointerId)
+    if(pointers.size===2){
+      pinch={...pair(),view:{...current}}
+      drag=null
+    }else drag={...p,view:{...current},moved:false,inside:sheet.contains(e.target)}
+  }
+  art.onpointermove=e=>{
+    if(!pointers.has(e.pointerId)||closing)return
+    const p=local(e.clientX,e.clientY)
+    pointers.set(e.pointerId,p)
+    if(pinch){
+      const now=pair()
+      zoom(pinch.view.scale*now.distance/pinch.distance,now,pinch.view,pinch,true)
+      return
+    }
+    if(!drag)return
+    const dx=p.x-drag.x,dy=p.y-drag.y
+    if(!drag.moved&&Math.hypot(dx,dy)<4)return
+    drag.moved=true
+    if(drag.inside&&current.scale>1){
+      art.classList.add('panning')
+      move({scale:drag.view.scale,x:drag.view.x+dx,y:drag.view.y+dy},true)
+    }
+  }
+  function up(e){
+    if(!pointers.delete(e.pointerId))return
+    const click=drag&&!drag.moved&&e.type==='pointerup'
+    const start=drag
+    drag=pinch=null
+    art.classList.remove('panning')
+    if(pointers.size){
+      drag={...pointers.values().next().value,view:{...current},moved:true,inside:true}
+    }else if(click){
+      if(!start.inside)close()
+      else zoom(current.scale>1.01?1:2,start)
+    }
+  }
+  art.onpointerup=art.onpointercancel=art.onlostpointercapture=up
+  window.addEventListener('resize',()=>{
+    if(!busy||closing)return
+    settle()
+    move(goal,true)
+  })
+  return {open,get busy(){return busy}}
+}
+</script>
+  <script>const $ = selector => document.querySelector(selector)
+const num = i => String(i+1).padStart(2,'0')
+const images = [
+  ['main',1,0,1.5], ...Array.from({length:4},(_,i)=>['covers',2,i,1.5]),
+  ['flight',1,0,2/3], ...Array.from({length:9},(_,i)=>['wide',3,i,1.5]),
+  ['pine',1,0,1.777]
+]
+
+function photo(i,prepare) {
+  const [file,n,k,ratio]=images[i]
+  const img=document.createElement('span')
+  img.className='photo'
+  const v=n===1 ? 1 : n*1.018
+  img.style.backgroundImage='url("../orbit-'+file+'.png")'
+  img.style.setProperty('--scale',v*100+'%')
+  const origin=[k%n,Math.floor(k/n)].map(a=>n===1?0:a/n+.009/v)
+  img.style.setProperty('--pos',origin.map(a=>n===1?'50%':a*v/(v-1)*100+'%').join(' '))
+  img.style.setProperty('--ratio',ratio)
+  if(prepare)prepare(img,'../orbit-'+file+'.png',ratio,origin,1/v)
+  return img
+}
+
+const home=$('#home'), space=$('#space'), work=$('#work'), wheel=$('.wheel')
+const modal=$('dialog'), panel=$('#panel'), menu=$('#menu')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let paused=reduced.matches, flat=false
+let yaw=0,pitch=0,vx=0,vy=0,R=0,drag=null,over=null,moved=false
+document.querySelectorAll('.melt').forEach(title=>{
+  const glyphs=document.createElement('span')
+  glyphs.className='wet'
+  glyphs.append(...title.childNodes)
+  title.replaceChildren(glyphs)
+})
+const ink=createInk(home,photo,reduced.matches)
+
+function arrow(){
+  const size=Math.min(56,Math.max(26,Math.round(innerWidth*.029)))
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 36 36"><path fill="#0006" d="M3 4L34 23L20 25L14 36Z"/><path fill="white" stroke="#111" stroke-width="1.8" stroke-linejoin="round" d="M2 1.5 32 20 19 22.5 13 34Z"/></svg>'
+  document.documentElement.style.setProperty('--arrow','url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 2 2,auto')
+}
+function motion(){
+  if(paused)vx=vy=0
+  document.body.classList.toggle('motion',!paused)
+  $('#pause').textContent=paused?'播放动效':'暂停动效'
+}
+motion()
+arrow()
+$('#pause').onclick=()=>{paused=!paused;motion()}
+reduced.addEventListener('change',e=>{paused=e.matches;motion()})
+function expand(open){
+  panel.hidden=!open
+  menu.textContent=open?'Close':'Menu'
+  menu.setAttribute('aria-expanded',String(open))
+}
+menu.onclick=()=>expand(panel.hidden)
+document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!e.target.closest('header'))expand(false)})
+document.addEventListener('focusin',e=>{if(!panel.hidden&&!e.target.closest('header'))expand(false)})
+document.querySelectorAll('header a').forEach(a=>a.onclick=()=>expand(false))
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view')
+      observer.unobserve(entry.target)
+    }
+  })
+},{rootMargin:'0px 0px -22% 0px'})
+observer.observe(work)
+observer.observe($('#index'))
+
+// Longitude, latitude, aspect ratio and relative width for each tangent plane.
+// Several landscapes share the same latitude, so the photos read as a broad belt.
+const anchors=[
+  [.083,.029,1.62,1], [.447,.473,1.53,1], [-.489,.293,1.64,1], [-.804,-.12,1.31,.8],
+  [.64,-.235,1.77,1], [-1.026,.119,1.58,.94], [.988,.182,1.81,1], [-1.129,.55,1.92,1],
+  [-2.02,.365,1.5,1],[-2.874,.33,.56,1],[2.846,.513,1.98,1],[1.909,.362,1.85,1],
+  [1.529,-.075,1.33,.98],[2.476,.082,1.39,1],[3.037,-.18,1.7,1],[-1.685,-.289,1.46,.98],
+  [-.095,-.35,1.56,1.54]
+]
+const order=[0,7,2,15,10,5,14,8,9,12,6,13,1,3,4,11,-1]
+// The frames are concept layouts, not client credits. Keep the full-screen and
+// thumbnail layouts identical by sizing their typography from the frame width.
+const designs=[
+  ['eclipse','Still in<br>motion.','Landscapes','dark'],
+  ['afterglow','Afterglow','Field notes','serif'],
+  ['chroma','AFTER<br>HOURS','Light study','bold'],
+  ['forma','空  山','Spatial study','print'],
+  ['sylva','Sylva','Botanical index','catalog'],
+  ['drift','FLIGHT','Study in blue','bold'],
+  ['moss','In miniature','Terrarium','print'],
+  ['range','RIDGE / 01','Geographies','print'],
+  ['altitude','Above','The highlands','serif'],
+  ['maple','RED<br>SHIFT','Field notes','scroll'],
+  ['haze','Morning<br>on the ridge','Light study','catalog'],
+  ['north','North','Glacier archive','print'],
+  ['tide','Tidal','An ocean study','print'],
+  ['atelier','A quiet<br>place.','Spatial design','catalog'],
+  ['meridian','Meridian','Night studies','dark'],
+  ['flora','Anthology','Water lily','serif']
+]
+function teaCover(){
+  const cover=document.createElement('span')
+  cover.className='sheet tea-cover'
+  cover.setAttribute('aria-hidden','true')
+  cover.innerHTML='<svg viewBox="0 0 100 100"><use href="#tea-window"/></svg><span class="tea-edition">漳州六泡茶　 /　 01</span><span class="lim-word">淋<b>de.</b></span><span class="tea-imprint">LÎM TÊ　·　MINNAN</span><span class="tea-turn">↘</span>'
+  return cover
+}
+function workCover(i){
+  const k=order.indexOf(i), [name,title,label,theme]=designs[k]
+  const frame=document.createElement('span')
+  frame.className='sheet '+theme+' '+name
+  frame.setAttribute('aria-hidden','true')
+  frame.style.setProperty('--native-shape',anchors[k][2])
+  const art=photo(i)
+  art.classList.add('picture')
+  frame.append(art)
+  frame.insertAdjacentHTML('beforeend','<span class="mast"><b>'+name+'</b><span>Index　　Info　　( '+num(i)+' )</span></span><span class="display">'+title+'</span><span class="footnote"><span>'+label+'</span><span>EXPLORATIONS　↗</span></span>')
+  if(theme==='catalog'||theme==='scroll'){
+    const strip=document.createElement('span')
+    strip.className='strip'
+    strip.append(photo(i),photo((i+2)%images.length),photo((i+4)%images.length))
+    frame.append(strip)
+  }
+  return frame
+}
+let pointerOpener=null
+const cards=anchors.map(([lon,lat],i)=>{
+  const button=document.createElement('button')
+  const isTea=order[i]===-1
+  button.className=isTea?'tile tea-tile':'tile'
+  button.append(isTea?teaCover():workCover(order[i]))
+  button.setAttribute('aria-label',isTea?'体验淋de. 茶签盲盒与未来茶信':'查看演示图 '+num(order[i]))
+  if(!isTea)button.setAttribute('aria-haspopup','dialog')
+  button.onclick=e=>{
+    if(moved&&e.detail&&!flat)return
+    vx=vy=0
+    over=null
+    if(isTea){
+      location.hash='limde'
+      $('#limde').focus({preventScroll:true})
+      return
+    }
+    pointerOpener=e.detail>0?button:null
+    viewer.open(order[i])
+  }
+  button.onpointerleave=()=>{if(over===button)over=null}
+  button.onfocus=()=>{if(button.matches(':focus-visible')&&!flat&&!modal.open&&!viewer.busy){yaw=-lon;pitch=-lat;vx=vy=0;draw(0)}}
+  return {button,lon,lat,scale:1}
+})
+// Keep tab order, the flat gallery and lightbox navigation in the same sequence.
+wheel.append(cards[order.indexOf(-1)].button)
+images.forEach((_,i)=>wheel.append(cards[order.indexOf(i)].button))
+// Read the same 3D pose for a thumbnail and its flight into the viewer.
+const viewer=createViewer(modal,{
+  count:images.length, cover:workCover, paused:()=>paused,
+  item(index){
+    const i=order.indexOf(index),card=cards[i]
+    return {button:card.button,title:designs[i][0],pose:flat?null:card.pose}
+  },
+  resume(){
+    // Escape gives mouse-opened tiles keyboard focus in Chromium. Keep the
+    // focus lock for keyboard navigation only, so idle rotation can resume.
+    if(pointerOpener===document.activeElement)pointerOpener.blur()
+    pointerOpener=null
+    idle.speed=idle.near=glideTime=0
+    moved=false
+    over=drag=null
+    draw(0)
+  }
+})
+function draw(dt){
+  if(flat||!R)return
+  const c=Math.cos(pitch),s=Math.sin(pitch)
+  for(const card of cards){
+    const {button,lat}=card
+    const a=yaw+card.lon
+    const x=Math.sin(a)*Math.cos(lat), y=-Math.sin(lat), z=Math.cos(a)*Math.cos(lat)
+    const depth=z*c+y*s
+    card.depth=depth
+    const focus=depth>.33&&over===button&&(!drag||!moved)&&!window.reviewing&&(!vx||glideTime>550)
+    const target=focus?1.23:1
+    card.scale+=(target-card.scale)*(paused?1:1-Math.exp(-dt/94))
+    card.pose={radius:R,x:x*R,y:(y*c-z*s)*R,z:depth*R,tilt:pitch,turn:a,lat,scale:card.scale}
+    button.style.transform='translate(-50%,-50%) perspective('+3*R+'px) translate3d('+x*R+'px,'+(y*c-z*s)*R+'px,'+depth*R+'px) rotateX('+pitch+'rad) rotateY('+a+'rad) rotateX('+lat+'rad) scale('+card.scale+')'
+    button.style.zIndex=Math.round(101+depth*100)
+    button.style.opacity=focus?1:Math.min(1,Math.max(.092,.19+depth*1.52))
+  }
+}
+function layout(){
+  if(flat)return
+  const radiusRatio=innerWidth<=680 ? .388 : (innerWidth/innerHeight<=1.2 ? .323 : .219)
+  R=Math.min(space.clientWidth*radiusRatio,space.clientHeight*.396)
+  cards.forEach(({button},i)=>{button.style.width=R*.216*anchors[i][3]+'px'})
+  draw(0)
+}
+function mode(grid){
+  flat=grid;vx=vy=0;over=drag=null;moved=false
+  idle.speed=idle.near=glideTime=0
+  work.classList.toggle('grid',flat)
+  $('.grid-exit').hidden=!flat
+  $('#mode').textContent=flat?'球面作品':'平铺作品'
+  expand(false)
+  if(flat)cards.forEach(({button})=>button.removeAttribute('style'))
+  else layout()
+  work.scrollIntoView({block:'start'})
+}
+$('#mode').onclick=()=>mode(!flat)
+$('.grid-exit').onclick=()=>mode(false)
+layout()
+window.addEventListener('resize',()=>{arrow();layout();ink.resize()})
+// Use the same projected grip for mouse, stylus, touch and the comparison player.
+let glideTime=0
+function startDrag(id,x,y,t,button){
+  const bounds=space.getBoundingClientRect()
+  const radial=Math.abs(x-bounds.left-bounds.width/2)/R
+  const card=cards.find(c=>c.button===button)
+  // A face-on thumbnail is a handle. The receding edge acts like a wheel rim.
+  const grip=card?ease((card.depth-.24)/.57):0
+  return {id,x,y,t,grip,lever:ease((radial-.4)/.51)*(1-ease((radial-1.08)/.45))}
+}
+space.onpointerdown=e=>{
+  if(flat||drag||e.button!==0||!e.isPrimary)return
+  work.classList.add('engaged')
+  idle.speed=idle.near=0
+  drag=startDrag(e.pointerId,e.clientX,e.clientY,e.timeStamp,e.target.closest('.tile'))
+  // Catch a moving card without interpreting the catch as opening the lightbox.
+  drag.caught=Math.abs(vx)*Math.exp(-glideTime/237)>.00075||Math.abs(vy)>.0007
+  vx=vy=0;moved=false
+}
+function moveDrag(p){
+  const dx=p.clientX-drag.x,dy=p.clientY-drag.y
+  if(!moved&&Math.hypot(dx,dy)<Math.max(1.8,R*.007))return
+  if(!moved&&p.type!=='pointerup'){
+    if(!space.hasPointerCapture(drag.id))space.setPointerCapture(drag.id)
+    over=null
+    space.classList.add('dragging')
+  }
+  moved=true
+  const dt=p.timeStamp-drag.t
+  if(dx||dy){
+    pan(dx,dy,dt)
+    drag.x=p.clientX;drag.y=p.clientY;drag.t=p.timeStamp
+  }
+}
+window.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const events=e.getCoalescedEvents?.()
+  if(events?.length)for(const p of events)moveDrag(p)
+  else moveDrag(e)
+})
+function pan(dx,dy,dt){
+  if(!drag||!R)return
+  const d=drag,x=dx/R,y=dy/R
+  dt=Math.max(1,dt)
+  // Ignore small amounts of jitter when deciding whether a throw has reversed.
+  const back=x*(d.travel||0)<0
+  d.back=back?(d.back||0)+Math.abs(x):0
+  if(dt>86||d.back>.012){
+    d.travel=d.lead=d.push=d.back=d.elapsed=vx=0
+  }
+  if(dt>86||y*d.rise<0&&Math.abs(y)>.012)d.rise=vy=0
+  const grip=d.grip||0,lever=d.lever||0
+  const n=Math.min(24,Math.ceil(dt/4)),step=dt/n
+  const follow=1-Math.exp(-step/13),smooth=1-Math.exp(-step/44)
+  for(let i=0;i<n;i++){
+    d.travel=(d.travel||0)+x/n
+    d.rise=(d.rise||0)+y/n
+    d.lead=(d.lead||0)*(1-follow)+x/dt*follow
+    vy+=(y/dt-vy)*smooth
+    const reach=Math.abs(d.travel),speed=Math.abs(d.lead)
+    d.elapsed=(d.elapsed||0)+step
+    // Dragging a handle moves it directly. Away from a card, first build
+    // speed with distance so that small adjustments stay precise.
+    const amount=Math.abs(x/n),direct=amount*.68
+    const speedUp=ease((speed-.00105)/.00255)
+    const normal=direct+amount*.58*speedUp*ease(reach/.31)
+    const rate=reach/d.elapsed
+    // A tangential swipe can spin up the rim early. Bound the response both
+    // by elapsed time and by distance, even for very sparse pointer events.
+    const initial=1-ease((d.elapsed-35)/29)
+    const pickup=ease((speed-.00034)/.0003)*ease(reach/.013)
+    const rolling=ease((reach-.46)/.52)
+    const maxTurn=(.00596+.00068*(1-ease(reach/.44)))*step*pickup
+    const budget=amount*(.68+6*Math.max(initial,rolling,ease((speed-.00084)/.0008)))
+    const rim=Math.max(direct*(1-.185*speedUp),Math.min(budget,maxTurn))
+    const rise=ease((speed/Math.max(rate,.00075)-1.02)/.18)*ease((speed-.0009)/.00038)
+    d.push=Math.max(rise,(d.push||0)*Math.exp(-step/(55+3500*rolling)))
+    const launch=.91*initial*(1-ease((rate-.0018)/.00385))
+    const weight=lever*Math.max(launch,d.push)*(1-ease((rate-.0059)/.0024))
+    const assisted=normal+(rim-normal)*weight
+    const turn=Math.sign(x)*(direct*grip+(1-grip)*assisted)
+    yaw+=turn
+    vx+=(turn/step-vx)*smooth
+    const tilt=ease((Math.abs(vy)/Math.max(.00001,speed)-.083)/.33)
+    pitch=Math.max(-.78,Math.min(.78,pitch-y/n*tilt*.68))
+    d.tilt=tilt
+  }
+  glideTime=0
+}
+function ease(x){
+  x=Math.max(0,Math.min(1,x))
+  return x*x*(3-2*x)
+}
+function release(e){
+  if(!drag||drag.id!==e.pointerId)return
+  if(e.type==='pointerup'&&Number.isFinite(e.clientX))moveDrag(e)
+  if(drag.caught)moved=true
+  const hold=Math.max(0,e.timeStamp-drag.t-20)
+  const impulse=paused||e.type!=='pointerup'||hold>=88?0:Math.exp(-hold/22)
+  const extent=ease(Math.abs(drag.travel||0)/.78)
+  const speed=ease((Math.abs(vx)-.0004)/.0023)
+  vx=Math.max(-.00596,Math.min(.00596,vx))*(.28+.72*speed)*extent*impulse
+  vy=-Math.max(-.00185,Math.min(.00185,vy*.51))*(drag.tilt||0)*impulse*ease(Math.abs(drag.rise||0)/.38)
+  glideTime=0
+  if(!window.reviewing){
+    last=Math.max(last,e.timeStamp)
+    space.classList.remove('dragging')
+  }
+  drag=null
+}
+window.addEventListener('pointerup',release)
+window.addEventListener('pointercancel',release)
+space.addEventListener('lostpointercapture',release)
+window.addEventListener('keydown',e=>{
+  if(modal.open)return
+  if(e.key==='Escape'&&!panel.hidden){expand(false);menu.focus()}
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  const n=e.key==='ArrowRight'?1:-1
+  if(!flat&&Math.abs(work.getBoundingClientRect().top)<innerHeight*.6){yaw+=n*Math.PI/4;vx=idle.speed=glideTime=0}
+})
+
+// Swap browsing contexts so that the letter shortcut starts from a fresh
+// document, including when the only URL change is the fragment.
+const scenes=[...document.querySelectorAll('.tea-switch button')]
+const teaConfirm=$('#tea-confirm')
+let writing=false
+window.addEventListener('message',event=>{
+  if(event.source!==$('.tea-frame iframe').contentWindow || event.data?.kind!=='tea-draft')return
+  writing=event.data.pending===true
+})
+function showScene(button){
+  const src='limde/demo/'+button.dataset.scene
+  const frame=document.createElement('iframe')
+  frame.title='淋de. 互动原型，'+button.textContent
+  frame.src=src
+  writing=false
+  $('.tea-frame').replaceChildren(frame)
+  $('#tea-new').href=src
+  scenes.forEach(el=>el.setAttribute('aria-pressed',String(el===button)))
+  if(innerWidth<=760)$('.tea-play').scrollIntoView({block:'center'})
+}
+scenes.forEach(button=>{
+  button.onclick=()=>{
+    if(button.getAttribute('aria-pressed')==='true'){
+      if(innerWidth<=760)$('.tea-play').scrollIntoView({block:'center'})
+      return
+    }
+    if(!writing)return showScene(button)
+    teaConfirm.returnValue='stay'
+    teaConfirm.addEventListener('close',()=>{
+      if(teaConfirm.returnValue==='leave')showScene(button)
+    },{once:true})
+    teaConfirm.showModal()
+  }
+})
+
+const data=[
+  ['AIGC Films','Moving Image','两项短片获奖','参加 AIGC 短片比赛，获得两项奖项。',6],
+  ['AI Website','Product Design','独立建站','独立制作 AI 网站，用 Figma 设计页面，用 Codex 开发。',0],
+  ['Mobile App','Interaction','开发中','目前正在开发一款 App。',3],
+  ['Internships','Experience','三段企业实习','已有三段企业实习经历。公司、时间和具体职责待补充。',5],
+  ['AI Workflow','Creative Tools','生成与开发','ChatGPT、Claude、Codex、即梦和 ComfyUI。',7],
+  ['Visual Design','Design Tools','设计与三维','Figma、Photoshop、After Effects、Premiere Pro、Blender 和 Cinema 4D。',1]
+]
+const preview=$('#preview')
+let tx=0,ty=0,px=0,py=0
+function hidePreview(){preview.classList.remove('show')}
+function locatePreview(e){
+  const w=preview.offsetWidth, h=preview.offsetHeight
+  tx=Math.max(0,Math.min(innerWidth-w,e.clientX-w*.52))
+  ty=Math.max(0,Math.min(innerHeight-h,e.clientY-h*.51))
+}
+function movePreview(dt){
+  const rate=paused?1:1-Math.exp(-dt/66)
+  px+=(tx-px)*rate;py+=(ty-py)*rate
+  preview.style.transform='translate3d('+px+'px,'+py+'px,0)'
+}
+data.forEach(([title,type,result,description,k],i)=>{
+  const el=document.createElement('button'),note=document.createElement('p')
+  el.className='entry'
+  el.innerHTML='<small>'+num(i+1)+'</small><strong>'+title+'</strong><span>'+type+'</span><em>'+result+'</em><small>↗</small>'
+  note.className='note';note.hidden=true;note.textContent=description;note.id='note-'+i
+  el.setAttribute('aria-controls',note.id)
+  el.setAttribute('aria-expanded','false')
+  el.onclick=()=>{
+    note.hidden=!note.hidden
+    el.setAttribute('aria-expanded',String(!note.hidden))
+    el.lastElementChild.textContent=note.hidden?'↗':'−'
+    hidePreview()
+  }
+  el.onpointerenter=e=>{
+    if(e.pointerType!=='mouse'||!note.hidden)return
+    const img=photo(0)
+    img.style.backgroundImage='url("../orbit-tall.png")'
+    img.style.setProperty('--ratio','2/3')
+    img.style.setProperty('--scale','305%')
+    img.style.setProperty('--pos',(k%3)*50+'% '+Math.floor(k/3)*50+'%')
+    preview.replaceChildren(img)
+    locatePreview(e)
+    if(!preview.classList.contains('show')){px=tx;py=ty;movePreview(0)}
+    preview.classList.add('show')
+  }
+  el.onpointermove=locatePreview
+  el.onpointerleave=e=>{if(!e.relatedTarget?.closest?.('.entry[aria-expanded=false]'))hidePreview()}
+  $('#rows').append(el,note)
+})
+window.addEventListener('blur',()=>{hidePreview();space.classList.remove('dragging');drag=over=null;vx=vy=0})
+// Keep the hand in charge. Hovering eases the sphere to a stop. A release
+// retains the last direction, then the slow orbit takes over after the throw.
+const idle={speed:0,near:0,direction:-1,phase:0}
+space.addEventListener('pointermove',event=>{
+  if(drag||flat||event.pointerType==='touch'||!R)return
+  // Only an intentional hover stops the orbit. A card passing underneath a
+  // stationary pointer, or a dim card on the far side, should not catch it.
+  const target=event.target.closest('.tile')
+  over=target&&cards.some(c=>c.button===target&&c.depth>.33)?target:null
+  const b=space.getBoundingClientRect()
+  const distance=Math.hypot(event.clientX-b.left-b.width/2,event.clientY-b.top-b.height/2)
+  idle.near=1-ease((distance/R-.94)/.47)
+},{passive:true})
+space.addEventListener('pointerleave',()=>{idle.near=0})
+function coast(dt){
+  if(!drag&&!paused){
+    // Two exponential terms give the release a continuous velocity and ease
+    // into drag. Integrating between timestamps avoids frame-rate dependent spin.
+    const a=glideTime,b=a+dt
+    if(vx){
+      const slow=237,fast=33
+      const travel=t=>t*t*(Math.exp(-a/t)-Math.exp(-b/t))
+      yaw+=vx*(travel(slow)-travel(fast))/(slow-fast)
+      if(b>2100)vx=0
+    }
+    glideTime=b
+    const decay=Math.exp(-dt/205)
+    pitch+=vy*205*(1-decay)
+    vy*=decay
+    const keyFocus=space.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')
+    if(!keyFocus&&!over&&glideTime>410)pitch*=Math.exp(-dt/1240)
+  }
+  pitch=Math.max(-.78,Math.min(.78,pitch))
+}
+function orbit(dt){
+  if(drag||paused||vx||glideTime<1300){
+    if(Math.abs(vx)>.00025)idle.direction=Math.sign(vx)
+    idle.speed=0
+    return
+  }
+  const focused=space.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')
+  const rate=over||focused?0:.000142*(1-.82*idle.near)
+  idle.near*=Math.exp(-dt/1050)
+  idle.speed+=(rate-idle.speed)*(1-Math.exp(-dt/(rate<idle.speed?72:640)))
+  const angle=idle.speed*dt
+  if(angle<.000001)return
+  yaw+=idle.direction*angle
+  idle.phase+=angle
+  pitch+=.065*Math.sin(2*idle.phase)*dt/1240*(idle.speed/.000142)
+}
+let last=0
+function animate(t){
+  requestAnimationFrame(animate)
+  const dt=Math.max(0,Math.min(64,t-last))
+  last=Math.max(last,t)
+  if(window.reviewing||modal.open||!panel.hidden)return
+  const box=work.getBoundingClientRect()
+  ink.render(t,dt,!paused,box.top>0)
+  if(!flat&&box.top<innerHeight&&box.bottom>0){
+    coast(dt)
+    orbit(dt)
+    draw(dt)
+  }
+  if(preview.classList.contains('show'))movePreview(dt)
+}
+requestAnimationFrame(animate)
+
+</script>
+</body>
+</html>
+{% endraw %}

@@ -1,0 +1,82 @@
+---
+permalink: /v19/limde/
+layout: null
+---
+{% raw %}<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>淋de. ｜ 开完盲盒，用户为什么还会回来？</title>
+<style>
+*{box-sizing:border-box}html{color:#272520;background:#fcfbf7;font:16px/1.92 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;width:min(1160px,91%)}a{color:inherit;text-underline-offset:5px}a:hover{color:#b53021}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cfcac0;padding:22px 0;font-size:13px;font-weight:550}
+header strong{font-size:32px;color:#b53021;font-weight:1000;transform:skewX(-8deg);letter-spacing:-1.6px;line-height:1}
+main{max-width:800px;margin:auto;padding-top:clamp(30px,5vw,76px)}
+h1{font:650 clamp(36px,5.5vw,73px)/1.26 "Songti SC",STSong,SimSun,serif;margin:0 0 17px;letter-spacing:-.045em}
+.meta,figcaption,em{font-size:14px;color:#6d685f;font-style:normal}p{margin:18px 0}.meta{color:#9b3427;margin-bottom:27px;font-weight:500}
+blockquote{margin:25px 0 26px;padding-left:21px;border-left:3px solid #b53021;font:600 25px/1.4 "Songti SC",STSong,SimSun,serif}
+.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:0;line-height:1.45}
+.links a{font-size:15px;border:1px solid #bcb6aa;padding:11px 23px;text-decoration:none;border-radius:38px}
+.links a:first-child{color:#fffefa;background:#282722;border-color:#282722}.links a:hover{background:#b53021;color:white;border-color:#b53021}
+figure{width:min(1120px,91vw);position:relative;margin:43px 0 0;left:50%;transform:translateX(-50%)}img{display:block;width:100%;height:auto}figcaption{margin-top:8px}
+h2{border-top:1px solid #ccc7bd;margin:62px 0 22px;padding-top:30px;font-size:clamp(23px,3.2vw,32px);letter-spacing:-.02em;line-height:1.45}
+h2 span{font:italic 24px Georgia;color:#b53021;margin-right:18px}
+.table{overflow:auto}table{border-collapse:collapse;font-size:15px;text-align:left;line-height:1.8}td,th{border-bottom:1px solid #d6d1c7;padding:14px 17px 14px 0;vertical-align:top}th{color:#9c3223}td:first-child{white-space:nowrap;font-weight:580}
+footer{border-top:1px solid #cfcac0;border-bottom:none;margin:54px 0 24px}
+@media(max-width:600px){html{font-size:15px}h1{font-size:clamp(29px,8.95vw,43px)}.meta{font-size:12px}.links{gap:8px}.links a{font-size:13px;padding:10px 11px}h2{margin-top:40px}figure{margin-top:25px}figcaption{font-size:12px}table{font-size:14px}td,th{padding:10px 8px 10px 0}td:first-child{white-space:normal;min-width:63px}}
+</style></head>
+<body id="top"><header><strong>淋de.</strong><a href="../../">← 产品经理作品集</a></header>
+<main><h1>开完盲盒，<br>用户为什么还会回来？</h1>
+<p class="meta">漳州六泡茶 · 微信小程序交互原型 · AI 辅助开发</p>
+<p>我从自己接触过的茶叶销售业务出发，设计了一个以漳州茶为主题的小程序。第一次选茶的人可以从熟悉的味道入手，也可以随手抽一签。揭晓茶名后，我想多问一句。</p>
+<blockquote>
+<p>这一泡，留给谁？</p>
+</blockquote>
+<p class="links"><a target="_blank" href="demo/tea-box.html">体验完整原型</a><a target="_blank" href="demo/open-box.html">挑一盒茶</a><a target="_blank" href="demo/open-box.html#letter">写一封未来茶信</a></p>
+<figure><a href="../../tea-7.jpg" target="_blank"><img src="../../tea-7.jpg" alt="首页、盲盒、纸袋和未来茶信"></a><figcaption>首页、盲盒、纸袋和未来茶信</figcaption></figure>
+<h2><span>01</span>先照顾两种不同的来意</h2>
+<p>“我想买上次那款铁观音”和“我想试试清爽一点的茶”，需要的首页不一样。</p>
+<p>我把六款茶的名字直接放在首页，知道要买什么的人点茶名就能看规格。还不熟悉品种的人，可以从自己喝、招待朋友或送礼开始，再按花香、清鲜、醇厚和备茶量缩小选择。</p>
+<p>我把盲盒留给第三种心情——今天就是想碰到一点惊喜。它免费、可跳过，抽到的茶会进签册，加入茶袋则由用户另行决定。</p>
+<h2><span>02</span>最重要的一次改动发生在开盒之后</h2>
+<p>最初，点一下就能看到随机茶名。后来我把动作拆成挑盒、撕封、抽签，试用时又发现，即使拆得再有意思，最后看到的还是一张商品卡。</p>
+<p>我试着把闽南人常说的“有闲来坐”做成一个具体动作。抽到同一泡茶，用户可以选三种不同的去处。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>留给谁</th>
+<th>用户可以做什么</th>
+<th>我想验证什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>此刻的我</td>
+<td>选一种心情，为这泡茶留下一句话</td>
+<td>过几天还能不能凭这句话认出茶</td>
+</tr>
+<tr>
+<td>想见的人</td>
+<td>写一张邀饮茶帖，复制给朋友，或将留言带进双罐茶礼</td>
+<td>请人喝茶能不能自然衔接到选礼</td>
+</tr>
+<tr>
+<td>未来的我</td>
+<td>写信、选印、约定明天、七天后或一年后拆阅</td>
+<td>一封自己写的信，能不能成为主动回访的理由</td>
+</tr>
+</tbody></table></div>
+<figure><a href="../../tea-2.jpg" target="_blank"><img src="../../tea-2.jpg" alt="同一张茶签可以留下茶记、邀约或未来茶信"></a><figcaption>同一张茶签可以留下茶记、邀约或未来茶信</figcaption></figure>
+<h2><span>03</span>让一封信记得当时喝的茶</h2>
+<p>写信时，信纸上会留下茶名和日期。封信时，可以挑一枚花窗、燕尾或茶芽印。再次打开，用户看到的是自己写下的话和当时选的那泡茶。</p>
+<p>我给这段体验定了两条规则。<strong>盖章前可以改，抽出信纸才算读过。</strong> 用户中途收手，信依然封着。演示时可以提前试拆，约定的日期照旧。</p>
+<figure><a href="../../tea-3.jpg" target="_blank"><img src="../../tea-3.jpg" alt="写信、选印、封存、抽信与重读"></a><figcaption>写信、选印、封存、抽信与重读</figcaption></figure>
+<h2><span>04</span>我如何和 AI 一起做产品</h2>
+<p>我负责提出问题、选择方向和试用验收。ChatGPT 帮我整理需求、比较方案，Codex 帮我把交互做成可操作的原型，并补充测试。比如“拆信要有仪式感”，最终要能回答短按是否误封、跨年日期怎么算、中途退出是否已读。</p>
+<p>当前版本用规则处理选茶和到期判断。六款茶的风味、产地和规格可以逐项核对，已经足够支持基础筛选。下一步我会先验证，面对“想要橘皮那种清香，但不想喝太厚的”这类自然表达，AI 能否帮助用户更准确地选到茶。</p>
+<h2><span>05</span>做到哪里，接下来验证什么</h2>
+<p>已实现 28 个页面的交互原型，覆盖选茶、茶礼、模拟下单和售后。网页版完成多屏宽与交互回归，微信端完成模拟接口测试。尚未在微信真机验证，也没有线上留存或成交数据。</p>
+<p>我会先观察第一次来的人能否选出一款茶并说出原因，再观察写信的人是否会按约回来，以及读完信后会不会重新查看那泡茶。若用户只记得信、完全记不住茶，我会先调整茶名与风味在回信中的呈现，再决定是否扩展玩法。</p>
+<p><em>本地体验说明　茶品为演示资料，订单和支付均为模拟。茶信保存在当前浏览器本地，没有云端备份或到期推送。请使用示例文字。</em></p>
+</main>
+<footer><a href="../../tea-0.jpg" target="_blank">查看 28 页总览 ↗</a><a href="../index.html#limde">浏览设计作品</a>　<a href="#top">回到顶部 ↑</a></footer></body></html>
+{% endraw %}

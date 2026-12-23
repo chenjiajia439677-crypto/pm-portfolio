@@ -1,17 +1,40 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>记录入口实验 · 独立交互原型</title>
+<title>App 体验 · 喂养记录入口测试</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#342538;background:linear-gradient(110deg,#faf5f3,#fbf8fc);font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif}main{width:min(1080px,92%);margin:35px auto 60px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:0 0 21px;border-bottom:1px solid #e4dadf}small,footer{font-size:13px;color:#776777}h1{font-size:35px;line-height:1.4;letter-spacing:-1px;margin:12px 0}h2{font-size:21px;line-height:1.4;margin:6px 0}p{margin:10px 0 18px;color:#695b6b}b,.accent{color:#a4355e}button,select{font:inherit;cursor:pointer;color:inherit;border:0;padding:10px 14px;border-radius:13px;background:#f6eff3;font-size:15px;font-weight:600}button:hover{box-shadow:inset 0 0 0 1px #d87793}.cta{color:white;background:#ad345f;padding:13px 22px}.ghost{color:#a4355e;background:transparent;padding:7px 10px}article{display:grid;grid-template-columns:1fr 430px;gap:70px;align-items:center;margin-top:29px}.note{background:#fff;border-radius:20px;padding:20px 23px;border:1px solid #ecdee6;margin:22px 0}.device{position:relative;overflow:hidden;background:linear-gradient(#fce7ec,#fff6f6 35%,#fff);border:6px solid white;border-radius:42px;box-shadow:0 9px 50px #69354a17,0 0 0 1px #f0e5ea;padding:27px 22px;min-height:600px}.device:before{content:"";display:block;height:5px;border-radius:10px;width:90px;margin:-14px auto 27px;background:#e4c5d0}.device section{background:#fff;border:1px solid #f2e6ec;border-radius:22px;padding:18px;margin:16px 0}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.tiles button{display:grid;place-items:center;gap:7px;padding:15px 5px;border-radius:17px;background:#fcf7f8;font-weight:500}.glyph{width:39px;height:39px;display:grid;place-items:center;background:#ebe8ff;color:#6253ae;border-radius:14px}.tiles button:nth-child(2) .glyph{background:#dff3ec;color:#16746e}.tiles button:last-child .glyph{background:#ffdee7;color:#b93d64}.device .cta,.device .full{display:block;width:100%;margin-top:10px}.safe{background:#f7f4f5;padding:15px;border-radius:15px;margin:15px 0}.feature{background:#ffe5ee!important;color:#a42855}.hint{padding:14px;background:#fff0ef;border-radius:14px;margin:14px 0}details{font-size:14px;line-height:1.9}summary{cursor:pointer;font-weight:bold}a{color:#a4355e}label{display:block;margin-bottom:14px;font-size:14px}td,th{text-align:left;font-size:14px;padding:8px;border-bottom:1px solid #ecdee6}table{width:100%;border-collapse:collapse}footer{margin-top:24px}svg{width:22px;height:22px}#headnote{font-size:14px;color:#746075}.stop{display:flex;justify-content:space-between}.muted{font-size:14px;color:#817182}.mini{font-size:13px;padding:6px}.count{font-weight:700;font-size:29px;line-height:1.5}button:disabled{opacity:.48;cursor:auto}.badge{color:#98385a;font-size:14px;font-weight:600}
 @media(max-width:860px){article{grid-template-columns:1fr;gap:10px;margin-top:15px}main{width:min(94%,540px);margin:13px auto}h1{font-size:26px}header{padding-bottom:10px;font-size:14px}.device{min-height:0;padding:18px 13px;border-radius:28px}.device:before{margin:-8px auto 15px}.note{padding:12px 15px;margin:10px 0}.playing .side h1,.playing .side>p,.playing header,.playing .side>small{display:none}.playing article{margin:0}.playing .note p{margin:5px 0}.playing h2{font-size:18px}.playing .device section{padding:12px}.playing .tiles button{padding:9px 5px}.playing .note{margin-bottom:0}button{font-size:14px}td,th{padding:4px;font-size:12px}}
-</style><main><header><strong>美柚体验研究　/　喂养记录</strong><span id="headnote">个人设计 · 非官方界面</span></header><article><div class="side" id="panel"></div><div id="phone" class="device"></div></article>
-<footer>演示数据均为虚构。仅在当前页临时计数，刷新清空。请勿输入或分享任何真实健康信息。<details><summary>主持说明与统计口径</summary>本提案源于三条关于更新后入口难找的公开评论。请先用测试账号核对真实路径，两套原型均为独立设计。正式测试前征得同意，每位参与者只试一个方案，轮流分配 A、B，统一设备与任务，不提示路径。选择 B 但未添加入口的参与者仍归入 B。各次从出示首页到保存成功，计入误点和返回。另记设置用时、操作数和任务间隔总成本。切出、提示和未完成要分列。若首次任务失败，第二次记作未测。首页首击从参与者主动点击开始统计。导出前确认同意，结束后清空。<br><a href="https://apps.apple.com/cn/app/id634896669" target="_blank" rel="noopener">美柚 App Store 公开评论来源</a></details></footer></main>
+
+html.embed{scrollbar-width:thin;background:white}
+.embed main,.embed article{margin:0;width:100%;display:block}
+.embed header,.embed footer,.embed .side{display:none}
+.embed .device{min-height:100dvh;border-radius:0;border:0;padding:26px 5% 18px}
+.embed .device:before{margin:0 auto 24px}
+.embed .device h2{font-size:clamp(18px,5.9vw,26px);margin:12px 0 18px;letter-spacing:-.04em}
+.embed .device section{padding:5%;border-radius:19px}
+.embed .tiles button{padding:14px 4px}
+.embed .device .mini{display:none}
+.embed .guide{border-top:1px solid #eee1e7;margin-top:22px;padding-top:15px;color:#685563;font-size:14px}
+.embed .guide button{font-size:13px}
+.embed .track{margin:12px 0;height:12px;background:#f5f0ef;border-radius:10px;overflow:hidden}
+.embed .track i{display:block;height:100%;background:#ad345f;border-radius:10px;transition:width .3s}
+.embed .choose{display:flex;gap:6px;margin:18px 0}
+.embed .choose button{flex:1;padding:10px 0}
+.embed .choose [aria-pressed=true]{background:#a4355e;color:white}
+.embed #panel.end{display:block;padding:18px}
+.embed #panel.end>*:not(.note){display:none}
+.embed .end .note{margin:0}
+.embed .end .note .cta{display:none}
+</style><main><header><strong>App 体验　/　喂养记录入口测试</strong><span id="headnote">个人设计 · 非官方界面</span></header><article><div class="side" id="panel"></div><div id="phone" class="device"></div></article>
+<footer>演示数据均为虚构。仅在当前页临时计数，刷新清空。请勿输入或分享任何真实健康信息。<details><summary>主持说明与统计口径</summary>本提案源于三条关于更新后入口难找的公开评论。请先用测试账号核对真实路径，两套原型均为独立设计。正式测试前征得同意，每位参与者只试一个方案，轮流分配 A、B，统一设备与任务，不提示路径。选择 B 但未添加入口的参与者仍归入 B。各次从出示首页到保存成功，计入误点和返回。另记设置用时、操作数和任务间隔总成本。切出、提示和未完成要分列。若首次任务失败，第二次记作未测。首页首击从参与者主动点击开始统计。导出前确认同意，结束后清空。<br><a href="https://apps.apple.com/cn/app/id634896669" target="_blank" rel="noopener">App Store 公开评论来源</a></details></footer></main>
 <script>
+const demo=new URLSearchParams(location.search).get('demo'),embedded=['A','B','steps'].includes(demo)
+if(embedded)document.documentElement.className='embed'
 const panel=document.querySelector('#panel'),phone=document.querySelector('#phone')
 let limit=2,returnAt=0,returnCost=0,returnClicks=0;let mode='B',phase='setup',view='home',results=[],item,started,pin=false,total=0,spent=0,setupAt=0,cost=0,choice='',prevView='',actions=0
 const glyph=['M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12','M3 7h18v10H3z M7 7v5 M11 7v3 M15 7v5','M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z','M9 4h6v4l2 3v9H7v-9l2-3z M9 8h6 M8 12h4 M8 16h4']
 const icon=n=>'<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyph[n]+'"/></svg></span>'
 const btn=(t,c,cls='')=>'<button class="'+cls+'" onclick="'+c+'">'+t+'</button>'
-function reset(){phase='setup';view='home';results=[];pin=false;total=0;spent=cost=actions=0;choice='';render()}
+function reset(){if(embedded){location.reload();return}phase='setup';view='home';results=[];pin=false;total=0;spent=cost=actions=0;choice='';render()}
 function begin(){limit=+document.querySelector('#rounds').value;returnCost=returnClicks=0;mode=document.querySelector('#mode').value;phase='task';total=performance.now();start()}
 function start(){view='home';item={step:results.length+1,first:'',clicks:0,sec:0,status:'进行中',hidden:false,hint:false,path:[]};started=performance.now();render()}
 function openView(to,label){
@@ -53,7 +76,7 @@ function render(){
  document.body.className=!select&&!done?'playing':''
  let t=pos===1?'上午 08:00':pos===2?'中午 12:00':'下午 16:00'
  let box=select?'<h2>用虚构数据体验记录流程</h2><p>每次体验一种方案。可切换方案重新演示。</p><label>原型版本　<select id="mode"><option value="A">A · 常规路径</option><option value="B" '+(mode==='B'?'selected':'')+'>B · 可选快捷入口</option></select></label><label>任务次数　<select id="rounds"><option value="2">两次 · 快速体验</option><option value="3">三次 · 比较累计操作</option></select></label>'+btn('开始体验','begin()','cta'):active?'<div class="line"><b>任务 0'+pos+' / 0'+limit+'</b><small>个人原型 · 虚构资料</small></div><p>请记录今天'+t+'的一次模拟喂养。完成后会自动进入下一步。</p><div class="stop">'+btn(item.hint?'已标记提示':'主持人标记提示','item.hint=true;render()','mini')+btn('无法完成','finish(false)','ghost mini')+'</div>':done?'<h2>本次观察 · '+mode+' 方案</h2><table><tr><th>任务</th><th>首击</th><th>操作</th><th>秒</th></tr>'+results.map((x,i)=>'<tr><td>'+('第 '+(i+1)+' 次')+'</td><td>'+(x.first||'无')+'</td><td>'+x.clicks+'</td><td>'+x.sec+'</td></tr>').join('')+'</table><p class="muted">'+results.map(x=>x.status+(x.hidden?'（切出过）':'')).join(' / ')+(results.length<limit?' / 后续未测':'')+'<br>首次设置与返回 '+actions+' 次 · '+cost+' 秒　'+choice+(returnClicks?'<br>第二次返回 1 次 · '+returnCost+' 秒':'')+'<br>累计操作 '+(actions+returnClicks+results.reduce((n,x)=>n+x.clicks,0))+' 次 · 全程 '+spent+' 秒，含首次结束后的选择时间。</p>'+btn('导出本次记录','report()','cta')+btn('清空重测','reset()','ghost'):phase==='third'?'<b>第二条已保存</b><p>返回首页，继续第三项任务。</p>':'<b>第一条已保存</b><p>请按自己的习惯操作，然后继续第二项。</p>'
- panel.innerHTML='<small>独立体验研究　 /　 交互原型</small><h1>第二次记录，可以少走几步？</h1><p>把「找不到入口」分成首次查找和再次使用，分别观察首击、操作次数和耗时。</p><div class="note">'+box+'</div>'+(select?'<small>模拟两条路径，不能代表美柚线上界面或真实用户表现。</small>':'')
+ panel.innerHTML='<small>独立体验研究　 /　 交互原型</small><h1>第二次记录，可以少走几步？</h1><p>把「找不到入口」分成首次查找和再次使用，分别观察首击、操作次数和耗时。</p><div class="note">'+box+'</div>'+(select?'<small>模拟两条路径，不代表线上界面或真实用户表现。</small>':'')
  let h='<div class="line"><span class="badge">育儿日记</span><small>模拟账号　·　今天</small></div>'
  if(select)h+='<h2>记录日常，留住小变化</h2><section><div class="line"><strong>常用记录</strong><small>页面预览</small></div><div class="tiles">'+['睡眠','身高','更多服务'].map((x,i)=>'<div style="display:grid;gap:8px;justify-items:center;padding:18px;background:#fff6f8;border-radius:16px">'+icon(i)+x+'</div>').join('')+'</div></section><p class="muted">点击「开始体验」后即可操作。</p>'
  else if(done)h+='<section><h2>操作回放</h2>'+results.map(x=>'<p><b>第 '+x.step+' 次</b><br>'+(x.path.join(' → ')||'未点击')+'</p>').join('')+'</section><p>即使第二次更快，也要算上设置成本。比较版本时保留未添加入口的人，避免只统计成功者。</p>'
@@ -67,7 +90,22 @@ function render(){
  if(!select&&!done){panel.querySelector('h1').textContent='今天的喂养记录';panel.querySelector('p').textContent='请根据任务提示自然操作。'}
  phone.innerHTML=h
  if(!done&&!select)phone.innerHTML+=btn('结束并清空',"if(confirm('清空本次模拟记录？'))reset()",'ghost mini')
- window.scrollTo(0,0)
+ if(embedded){
+ panel.classList.toggle('end',!!done)
+ if(active){
+   phone.insertAdjacentHTML('beforeend','<div class="guide"><div class="line"><b>第 '+pos+' 次记录</b><small>本次点击 '+item.clicks+' 次</small></div><p>请在育儿日记里保存'+t+'的模拟喂养记录。</p>'+btn('重新体验','reset()','ghost')+'</div>')
+ }
+ if(done)phone.insertAdjacentHTML('beforeend',btn('再试一次','reset()','cta'))
 }
-render()
+window.scrollTo(0,0)
+}
+function compare(n){
+ const a=[3,7,11][n-1],b=[3,7,10][n-1]
+ const row=(title,k,clr)=>'<div class="line"><strong>'+title+'</strong><b>'+k+' 次</b></div><div class="track"><i style="width:'+100*k/11+'%;background:'+clr+'"></i></div>'
+ phone.innerHTML='<div class="line"><b>操作对比</b><small>原型走查 · 模拟数据</small></div><h2>累计需要点几次？</h2><div class="choose">'+[1,2,3].map(i=>'<button aria-pressed="'+(n===i)+'" onclick="compare('+i+')">记录 '+i+' 次</button>').join('')+'</div><section>'+row('常规入口',a,'#a996ac')+row('固定到首页',b,'#ae365e')+'</section><p>'+['首次保存前路径相同。要先找到“更多服务”，才能进入喂养记录。','第二次少点一步，恰好抵消首次添加入口多花的一步。','第三次开始，固定入口的累计点击数才更少。跳过固定仍需 11 次。'][n-1]+'</p><div class="guide">按预期路径计数，包含两次任务间的设置和返回操作。点击次数不能代表真实用户的用时。</div>'
+}
+if(embedded&&demo==='steps')compare(3)
+else if(embedded){
+ mode=demo;limit=3;phase='task';total=performance.now();start()
+}else render()
 </script></html>
